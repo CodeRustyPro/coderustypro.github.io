@@ -16,7 +16,7 @@ E = "\x1b"
 def sgr(c): return E + "[" + c + "m"
 R   = sgr("0")        # reset
 B   = sgr("1")        # bold
-ACC = sgr("38;5;43")  # teal/green accent
+ACC = sgr("38;5;75")  # blue accent
 WHT = sgr("1;38;5;255")
 DIM = sgr("38;5;245")
 FNT = sgr("38;5;240")
@@ -37,9 +37,10 @@ a("  " + ACC + "▌ " + WHT + "DEV SHAH" + R)
 a("  " + ACC + "▌ " + DIM + "sophomore · UIUC · systems & networking" + R)
 a("  " + FNT + "─" * 60 + R)
 a("")
-a("  " + B + ACC + "BREAK MY WEBSITE" + R)
-a(item("The last byte", "two workers, one chess knight"))
+a("  " + B + ACC + "PLAY ALIBI" + R)
+a(item("Alibi", "seven cases about evidence and failed systems"))
 a(lrow("try it", "shahdev.me", "https://shahdev.me/"))
+a(lrow("portfolio", "shahdev.me/dev.html", "https://shahdev.me/dev.html"))
 a(lrow("lab", "shahdev.me/lab.html", "https://shahdev.me/lab.html"))
 a("")
 a("  " + B + ACC + "RESEARCH" + R)

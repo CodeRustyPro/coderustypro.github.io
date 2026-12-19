@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily grid · Alibi by Dev Shah</title>
+<meta name="description" content="Flip the corner. Keep the counts. A new deduction puzzle every day.">
+<link rel="icon" href="alibi/eye.svg">
+<link rel="stylesheet" href="alibi/print.css">
+<link rel="preload" href="alibi/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="alibi/grid.js"></script>
+<script defer src="alibi/daily.js"></script>
+<style>
+#squares{display:grid;position:absolute;inset:11% 8% 8% 11%;grid-template-columns:repeat(4,1fr) .8fr;grid-template-rows:repeat(4,1fr) .8fr}
+#squares>*{display:grid;place-items:center;position:relative;font:700 6.4cqw Pen,cursive}
+#squares button{border:1px solid currentColor;background:#fffdf878}
+#squares button:first-child:after{content:"";position:absolute;inset:4%;border:2.8px solid #be3e26;border-radius:48% 54% 47% 51%;transform:rotate(-13deg)}
+#squares button:hover{background:#1f44c412}
+#squares button:focus-visible{z-index:2}
+#squares svg{width:66%}
+#squares [aria-pressed=false] svg{visibility:hidden}
+#squares [data-removed=true]:before{content:"×";position:absolute;color:#ae4c38}
+#squares [data-added=true] path{fill:#a2cbff}
+#squares span{font-size:5.4cqw}
+#squares .mismatch{color:var(--red);text-decoration:underline}
+#squares .equal{color:#21684b}
+#work{margin-top:18px}
+#work p{font-size:16px}
+#work .action{margin-top:14px}
+#buttons{display:flex;gap:24px;margin-top:12px}
+#buttons button{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#message{margin-top:10px}
+</style>
+</head>
+<body>
+<header class="mast width">
+ <a href="./" class="logo" aria-label="Alibi home"><img alt="" width="66" height="45" src="alibi/eye.svg">ALIBI</a>
+ <nav><a href="./">Seven cases</a><a href="research.html">Research</a><a href="dev.html">Dev Shah</a></nav>
+</header>
+<main class="width">
+ <div id="game">
+  <div class="left">
+   <div class="over"><span id="serial">Daily grid</span><span id="date"></span></div>
+   <h1>Flip the corner</h1>
+   <div id="story">
+    <p>Change the circled square and keep every row and column total the same. Move as few stars as possible.</p>
+    <p>Tap a square to add or remove a star. Each count shows <b>current / target</b>. New stars appear in blue.</p>
+   </div>
+  </div>
+  <aside id="desk" aria-label="Four by four puzzle">
+   <div class="paper"><div id="squares"></div></div>
+   <div class="scribble" id="score"></div>
+  </aside>
+  <div id="work">
+   <div role="status"><h2 id="result"></h2><p id="message"></p></div>
+   <button class="action" id="advance" hidden>Previous puzzle ←</button>
+   <div id="buttons"><button class="text" id="reset">Start over</button><button class="text" id="hint">Hint</button><button class="text" id="show">Show solution</button></div>
+   <noscript>This grid needs JavaScript.</noscript>
+  </div>
+ </div>
+ <div class="bottom" style="flex-wrap:wrap"><a style="margin-left:0" href="./">← Alibi</a><button class="text" id="share">Copy puzzle link</button><a href="daily.html">Today</a><a href="research.html">How it works →</a></div>
+</main>
+</body></html>

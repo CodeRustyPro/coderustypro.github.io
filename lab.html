@@ -68,11 +68,11 @@ details{border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}
 </style>
 </head><body><main>
 <header>
- <a class="brand" href="/"><span class="accent">&gt;</span> dev shah</a>
- <nav aria-label="Main"><a href="/blogs.html">blog</a><a href="https://github.com/CodeRustyPro">github</a><a href="mailto:devshah3@illinois.edu">email</a><button hidden id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button></nav>
+ <a class="brand" href="/dev.html"><span class="accent">&gt;</span> dev shah</a>
+ <nav aria-label="Main"><a href="/">Alibi</a><a href="/blogs.html">blog</a><a href="https://github.com/CodeRustyPro">github</a><a href="mailto:devshah3@illinois.edu">email</a><button hidden id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button></nav>
 </header>
 <nav class="tabs" aria-label="Experiments">
- <a href="/#last-byte">01 Knight</a><a href="#connection">02 Flow</a><a href="#herd">03 Herd</a><a href="#packet">04 Loss</a><a href="#window">05 Size</a><a href="/#journey">06 Journey</a>
+ <a href="/dev.html#last-byte">01 Knight</a><a href="#connection">02 Flow</a><a href="#herd">03 Herd</a><a href="#packet">04 Loss</a><a href="#window">05 Size</a><a href="/dev.html#journey">06 Journey</a>
 </nav>
 <noscript>Enable JavaScript for the models, or <a href="https://github.com/CodeRustyPro/Maglev-Load-Balancer">inspect the Linux lab</a>.</noscript>
 <section class="panel" id="flowLab">
@@ -137,10 +137,10 @@ details{border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}
  <div class="buttons"><button id="fit">Fill first flight</button><button id="over">Add 100 bytes</button></div>
  <details><summary>Does a small page guarantee one round trip?</summary>
   <p>No. The model starts with ten segments at these MSS values and doubles the window after each fully acknowledged flight. It ignores loss, connection setup, previous traffic, receiver limits, pacing and protocol overhead. The slider counts all TCP payload bytes in the modeled response.</p>
-  <p>Real connections can use different initial windows, and HTTP/3 uses QUIC. <a href="https://www.rfc-editor.org/rfc/rfc6928">RFC 6928</a> describes the larger initial window. <a href="/#journey">See what your browser measured</a>.</p>
+  <p>Real connections can use different initial windows, and HTTP/3 uses QUIC. <a href="https://www.rfc-editor.org/rfc/rfc6928">RFC 6928</a> describes the larger initial window. <a href="/dev.html#journey">See what your browser measured</a>.</p>
  </details>
 </section>
-<div class="bar"><a class="meta" href="/">← Back to Dev Shah</a><button id="save" hidden>Save model trace ↓</button></div>
+<div class="bar"><a class="meta" href="dev.html">← Back to Dev Shah</a><button id="save" hidden>Save model trace ↓</button></div>
 <script src="models.js"></script>
 <footer><nav aria-label="Contact"><a href="mailto:devshah3@illinois.edu">email</a><a href="https://github.com/CodeRustyPro">github</a><a href="https://www.linkedin.com/in/dev10shah/">linkedin</a><a href="https://x.com/devshahthinks">x</a></nav>
 <a href="https://github.com/CodeRustyPro/coderustypro.github.io">view source ↗</a></footer>

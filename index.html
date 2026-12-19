@@ -3,294 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dev Shah · Systems &amp; networking</title>
-<meta name="description" content="Computer engineering at UIUC. Break a connection, recover a chess knight and explore my XDP load balancer.">
-<meta property="og:type" content="website">
+<title>Alibi · A deduction game by Dev Shah</title>
+<meta name="description" content="Seven systems puzzles. Make a claim, test it against the evidence, and find a fix that works in every possible history.">
+<meta property="og:title" content="Alibi · Can you prove what happened?">
+<meta property="og:description" content="A game of deduction about machines that fail. By Dev Shah.">
 <meta property="og:url" content="https://shahdev.me/">
-<meta property="og:title" content="Dev Shah · Break my website">
-<meta property="og:description" content="Can two workers deliver one chess knight? Six experiments in systems and networking.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28' fill='%2364d7b2'%3E♞%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<link rel="icon" href="alibi/eye.svg">
+<link rel="stylesheet" href="alibi/print.css">
+<link rel="preload" href="alibi/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-(function(){
- const root=document.documentElement;
- if(new URLSearchParams(location.search).has('plain'))root.dataset.plain='1';
- let theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
- try{theme=localStorage.getItem('theme')||theme}catch{}
- root.dataset.theme=theme;
- document.addEventListener('DOMContentLoaded',()=>{
-  const button=document.querySelector('#theme');
-  if(!button||root.dataset.plain)return;
-  button.hidden=false;
-  button.onclick=()=>{
-   theme=theme==='dark'?'light':'dark';
-   root.dataset.theme=theme;
-   try{localStorage.setItem('theme',theme)}catch{}
-  };
- });
-})();
+if(['#last-byte','#journey'].includes(location.hash)||new URLSearchParams(location.search).has('plain')){
+ location.replace('dev.html'+location.search+location.hash);
+}
 </script>
-<link rel="stylesheet" href="style.css"><style>
-.feature{position:relative;isolation:isolate;overflow:hidden}
-.feature h1{margin:16px 0 12px}
-.feature p#lead{max-width:42ch;min-height:3.1em;text-wrap:pretty}
-.copy{width:63%;position:relative}
-.art{position:absolute;right:3%;top:46px;width:33%;margin:0;color:var(--accent);z-index:-1}
-.art svg{width:100%;display:block}
-#rook,.changed #knight{display:none}
-.changed #rook{display:block}
-#base{opacity:.2}
-@media(prefers-reduced-motion:no-preference){
- .done #base,.changed #rook{animation:arrive .38s ease-out}
- @keyframes arrive{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
-}
-.done #base{opacity:1}
-#piece{font:12px var(--mono);letter-spacing:.06em;display:block;text-align:center;margin-top:4px;color:var(--muted)}
-.bytes{display:flex;gap:9px;align-items:center;margin:20px 0;font:23px var(--mono);color:var(--accent)}
-.bytes span{padding:8px 13px;border-radius:5px;background:var(--shade);text-align:center}
-.bytes .missing{background:none;border:1px dashed var(--muted);padding:7px 12px;color:var(--muted)}
-.bytes small{font:12px var(--mono);padding-left:3px}
-.actions{gap:8px}
-.actions button+button{border-color:var(--muted)}
-#lablog{padding-top:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:12px;color:var(--muted)}
-.info{border-top:1px solid var(--rule);padding-top:17px;margin-top:23px}
-#introtext a{color:var(--ink)}
-#journey .meta{margin:10px 0}
-#journey{border-left:2px solid var(--accent);padding-left:18px}
-#timings{display:flex;flex-wrap:wrap;gap:12px 32px;margin:12px 0}
-#timings b{display:block;font:18px var(--mono);color:var(--ink)}
-.projects p{margin:9px 0;color:var(--muted);font-size:15px}
-.projects strong,.projects a{color:var(--ink);font-weight:550}
-#utility{padding-top:12px;display:flex;gap:12px 24px;flex-wrap:wrap}
-[data-plain] .feature,[data-plain] #journey{background:none;border:none;padding:0}
-[data-plain] .art,[data-plain] .bytes,[data-plain] .info,[data-plain] #timings{display:none}
-[data-plain] .copy{width:100%}
-[data-plain] .feature h1{font:24px var(--mono);letter-spacing:0}
-@media(max-width:680px){
- .copy{width:100%}
- .art{width:27%;right:3%;top:72px}
- .feature h1{font-size:clamp(34px,7vw,46px)}
- .feature p#lead{font-size:15px;max-width:69%;min-height:4.65em}
- #piece{font-size:10px;letter-spacing:0}
- .bytes{margin:17px 0;font-size:20px}
- .bytes span{padding:7px 11px}
- .bytes .missing{padding:6px 10px}
-}
-@media(max-width:420px){.art{top:69px}.feature p#lead{font-size:14px}.bytes small{font-size:11px}.actions button{padding:9px 10px}}
-</style></head><body><main>
-<header>
- <a class="brand" href="/"><span class="accent">&gt;</span> dev shah</a>
- <nav aria-label="Main"><a href="blogs.html">blog</a><a href="https://github.com/CodeRustyPro">github</a><a href="mailto:devshah3@illinois.edu">email</a><button hidden id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button></nav>
+<script defer src="alibi/cases.js"></script>
+<script defer src="alibi/play.js"></script>
+</head>
+<body>
+<header class="mast width">
+ <a href="./" class="logo" aria-label="Alibi home"><img alt="" width="66" height="45" src="alibi/eye.svg">ALIBI</a>
+ <nav>
+  <button class="text" id="book">Cases <span id="progress"></span></button>
+  <a href="daily.html">Daily grid</a>
+  <button class="text" id="rules">How to play</button>
+  <a href="dev.html">Dev Shah</a>
+ </nav>
 </header>
-<p class="intro" id="introtext"><strong>Computer engineering at UIUC.</strong> I build networked systems. Try breaking one.</p>
-<div class="panel feature" id="last-byte">
- <div class="tag"><b>01 / 06</b> &nbsp;·&nbsp; <span id="mode">Break my website</span></div>
- <figure class="art" aria-hidden="true">
-  <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
-   <defs>
-    <pattern id="board" width="8" height="8" patternUnits="userSpaceOnUse"><path fill="var(--shade)" opacity=".56" d="M0 0h4v4H0zM4 4h4v4H4z"/></pattern>
-    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".38" stop-color="white"/></linearGradient>
-    <mask id="edge"><path d="M0 0h32v32H0z" fill="url(#fade)"/></mask>
-   </defs>
-   <path fill="url(#board)" mask="url(#edge)" d="M0 0h32v32H0z"/>
-   <path id="rook" fill="var(--gold)" d="M11 5h4v4h3V5h4v4h3V5h4v9h-2v2h-2v6h2v2h1v2h1v2H11v-2h1v-2h1v-2h2v-6h-2v-2h-2zM13 12v1h14v-1zm2 11v1h10v-1z" fill-rule="evenodd"/>
-   <g id="knight" fill="currentColor">
-    <path d="M7 15h1v-2h2v-2h1V8h2V4h1v1h2v1h3V5h2v3h2v2h2v3h1v3h1v6H15v-2h2v-2h1v-3h-2v1h-2v1h-2v2H9v-1H7z"/>
-    <path fill="var(--panel)" d="M13 10h2v2h-2zM9 15h1v1H9zM18 8h3v1h1v1h1v2h1v3h1v4h-1v-3h-1v-3h-1v-2h-1v-1h-3z"/>
-    <path fill="var(--panel)" opacity=".35" d="M19 13h1v5h-1v2h-2v2h-2v-2h2v-2h1v-3h1z"/>
-    <path id="base" d="M13 22h14v1H13zM12 24h16v2H12zM11 26h18v2H11z"/>
-   </g>
-  </svg>
-  <figcaption id="piece">target · U+265E</figcaption>
- </figure>
- <div class="copy">
-  <h1>The last <em>byte.</em></h1>
-  <p id="lead" aria-live="polite">Can two workers deliver one chess knight? <a href="lab/last_byte.py" download>Try the local HTTP experiment</a>.</p>
-  <div class="bytes" aria-label="UTF-8 bytes"><span>E2</span><span>99</span><span id="tail" class="missing">??</span><small id="count">2 / 3 bytes</small></div>
-  <div class="actions" id="controls"></div>
+<main class="width">
+ <div id="game">
+  <div class="left">
+   <div class="over"><span id="serial">Case 01 / 07</span><span id="stage">The verdict</span></div>
+   <h1 id="title">The missing star</h1>
+   <div id="story"><p>Four people star a project. The server crashes before anyone gets a reply. When it comes back, only <b>two stars</b> are saved.</p><p>One came from each region. One came from each device type. You’re the <b>West phone</b>.</p></div>
+  </div>
+  <aside id="desk" aria-label="Evidence and scratchpad"></aside>
+  <div id="work">
+   <h2 id="question" tabindex="-1">Did your star count?</h2>
+   <div id="answers"></div>
+   <div id="feedback" role="status"></div>
+   <div id="controls"></div>
+   <noscript><p>Playing needs JavaScript. You can still <a href="research.html">read the evidence</a> or <a href="dev.html">meet Dev</a>.</p></noscript>
+  </div>
  </div>
- <pre id="lablog" hidden></pre>
- <details class="info">
-  <summary>How it works</summary>
-  <p>Two Web Workers play the role of servers inside your browser. You can stop A immediately or let it finish its current job, a process called draining. The drawing previews the piece. Your browser needs all three bytes to decode the character.</p>
-  <p>A knight (♞) ends in <code>9E</code>. A rook (♜) ends in <code>9C</code>. Both start with <code>E2 99</code>. Checking the version before combining bytes prevents a silent substitution.</p>
-  <p>On HTTP, a matching <code>If-Range</code> validator lets a replica return the missing byte with status 206. If the version changed, this server returns a full 200 response instead. The client refuses to splice it.</p>
-  <p><a href="replay.html">Replay recorded HTTP responses</a> · <a href="lab/last_byte.py" download>Download the Python lab</a> · <a href="https://github.com/CodeRustyPro/coderustypro.github.io#run-the-labs">Run locally</a></p>
- </details>
-</div>
-<section>
- <h2 class="tag">More experiments</h2>
- <div class="list">
- <a href="lab.html#connection"><span class="index">02</span><b>The immortal connection</b><small>Take a server out of rotation. Who stays?</small></a>
- <a href="lab.html#herd"><span class="index">03</span><b>The herd</b><small>See how old data can overload a server.</small></a>
- <a href="lab.html#packet"><span class="index">04</span><b>The missing packet</b><small>Drop a segment and watch TCP recover.</small></a>
- <a href="lab.html#window"><span class="index">05</span><b>The 14 KB challenge</b><small>Find the point where a sender has to wait.</small></a>
- <a href="#journey"><span class="index">06</span><b>The journey</b><small>Inspect this page’s delivery.</small></a>
+ <div class="bottom">
+  <button class="text" id="again"><span aria-hidden="true">↺</span> Restart</button>
+  <button class="text" id="share">Copy case link</button>
+  <a href="research.html">Research notes <span aria-hidden="true">→</span></a>
  </div>
-</section>
-<section class="projects">
- <h2 class="tag">Research &amp; projects</h2>
- <p><a href="https://github.com/CodeRustyPro/Maglev-Load-Balancer">eBPF / XDP load balancer</a> · I route TCP flows in the Linux kernel and test how old queue reports affect tail latency.</p>
- <p><a href="https://github.com/CodeRustyPro/coderustypro.github.io/blob/main/lab/piece.c">HTTP server in C</a> · A tiny server that stops mid-response so you can inspect how a client recovers.</p>
- <p>Previously I built <a href="https://unlimitedsat.com">Unlimited SAT</a>, a study platform with paying users, <a href="https://github.com/CodeRustyPro/openfix">OpenFix</a>, a GitHub issue resolver, Lofi-Study and Bhojan, a calorie tracker.</p>
- <p>1st, AMD AI Design Competition · 2nd, Fall CTF 2026 · Chess ~1800 Elo</p>
-</section>
-<section id="journey">
- <h2 class="tag"><b>06 / 06</b> · How this page reached you</h2>
- <p class="meta" id="status">Open this page in interactive mode with JavaScript enabled for browser timings.</p>
- <div class="meta" id="timings"></div>
- <details>
-  <summary>Where do these numbers come from?</summary>
-  <p>Navigation Timing reports the protocol, encoded body size and decoded size where available. First byte is measured from the navigation start. Download runs from the first response byte to the last. A cache hit or connection reuse can hide whole stages.</p>
-  <p>The browser cannot tell us the server’s initial congestion window, the number of round trips or its kernel routing decisions. <a href="lab.html#window">Try a TCP model</a> or <a href="https://github.com/CodeRustyPro/coderustypro.github.io#run-the-labs">run the HTTP lab</a>.</p>
- </details>
-</section>
-<div class="meta" id="utility"><code>curl -L https://shahdev.me</code> <a id="plain" href="?plain">plain mode</a><a href="blogs.html">writing</a></div>
-<script>
-(()=>{
- 'use strict';
- const $=id=>document.getElementById(id);
- if(document.documentElement.dataset.plain){
-  $('plain').textContent='interactive mode';$('plain').href='./';return;
- }
- // Independent workers hold complete versions. Their only shared state is the client's prefix.
- function serve(){
-  self.onmessage=({data:{offset,version,changed}})=>{
-   const tag=changed?'rook-v2':'knight-v1';
-   const piece=new TextEncoder().encode(changed?'♜':'♞');
-   const start=version===tag?offset:0;
-   const bytes=offset===0?piece.slice(0,2):piece.slice(start);
-   self.postMessage({tag,start,bytes},[bytes.buffer]);
-   if(offset)self.close();
-  };
- }
- let a,b,url,version,prefix,timer;
- function stop(){clearTimeout(timer);a?.terminate();b?.terminate()}
- function fallback(){
-  stop();$('mode').textContent='Workers unavailable';
-  $('lead').textContent='This browser blocked the worker experiment. You can replay the HTTP version instead.';
-  $('controls').innerHTML='<a href="replay.html">Open replay →</a>';
- }
- function view(msg,choices,log=''){
-  clearTimeout(timer);$('lead').textContent=msg;
-  const wrap=$('controls'),move=wrap.contains(document.activeElement);
-  wrap.replaceChildren();
-  choices.forEach(([name,fn],i)=>{
-   const btn=document.createElement('button');btn.textContent=name;
-   if(!i)btn.className='primary';
-   btn.onclick=()=>{try{fn()}catch{fallback()}};wrap.append(btn);
-  });
-  if(move)wrap.firstChild?.focus();
-  $('lablog').hidden=!log;$('lablog').textContent=log;
- }
- function worker(){
-  const w=new Worker(url);
-  w.onerror=fallback;
-  return w;
- }
- function send(w,data,callback){
-  timer=setTimeout(fallback,5000);
-  w.onmessage=e=>{try{callback(e.data)}catch{fallback()}};
-  w.postMessage(data);
- }
- const hex=x=>x.toString(16).toUpperCase().padStart(2,'0');
- function start(){
-  stop();
-  $('last-byte').classList.remove('done','changed');
-  $('tail').className='missing';$('tail').textContent='??';$('count').textContent='2 / 3 bytes';
-  $('piece').textContent='target · U+265E';
-  view('Waiting for worker A…',[]);
-  a=worker();
-  send(a,{offset:0},({bytes,tag})=>{
-   if(bytes.length!==2||bytes[0]!==226||bytes[1]!==153) return fallback();
-   prefix=bytes;version=tag;
-   $('mode').textContent='Live in your browser';
-   view('A chess knight takes three bytes. Worker A sent two. What if you stop it now?',[['Kill worker A',kill],['Let A finish',()=>finish(a,false)]]);
-  });
- }
- function kill(){
-  a.terminate();$('mode').textContent='Worker A stopped';
-  view('A is gone. Can worker B finish the knight with just one byte?',[
-   ['Resume from B',()=>finish(b=worker(),false)],['Try a newer copy',()=>finish(b=worker(),true)]
-  ],'A  ·  E2 99  ·  terminated');
- }
- function finish(w,changed){
-  const drain=w===a;
-  view('Checking the version…',[]);
-  send(w,{offset:prefix.length,version,changed},({bytes,tag,start:offset})=>{
-   stop();
-   const again=[['Run again',start]];
-   if(tag!==version){
-    $('mode').textContent='Version mismatch';$('piece').textContent='B · U+265C';$('last-byte').classList.add('changed');
-    view('B has a rook ♜. The first two bytes match. Without a version check, you’d get the wrong piece.',again,
-     'A  ·  E2 99  ·  '+version+'\nB  ·  '+Array.from(bytes,hex).join(' ')+'  ·  '+tag+' rejected');
-    return;
-   }
-   if(offset!==prefix.length||bytes.length!==1)return fallback();
-   const knight=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array([...prefix,...bytes]));
-   $('tail').textContent=hex(bytes[0]);$('tail').className='';$('count').textContent='3 / 3 bytes';
-   $('piece').textContent=knight+'  U+265E';$('last-byte').classList.add('done');
-   $('mode').textContent=drain?'Drained':'Recovered';
-   view(drain?'A finished the knight '+knight+' before it stopped. B never had to step in.':'Two workers delivered one knight '+knight+'. B had the same version, so your browser could use its last byte.',
-    again,drain?'A  ·  E2 99 9E  ·  finished':'A  ·  E2 99  ·  terminated\nB  ·  9E     ·  resumed at offset 2');
-  });
- }
- try{
-  url=URL.createObjectURL(new Blob(['('+serve.toString()+')()'],{type:'text/javascript'}));
-  start();
- }catch{fallback()}
- addEventListener('pagehide',()=>{stop();if(url)URL.revokeObjectURL(url)});
- addEventListener('pageshow',e=>{if(e.persisted){try{url=URL.createObjectURL(new Blob(['('+serve.toString()+')()'],{type:'text/javascript'}));start()}catch{fallback()}}});
- addEventListener('load',()=>{
-  const n=performance.getEntriesByType?.('navigation')?.[0];
-  if(!n){$('status').textContent='Navigation Timing unavailable.';return}
-  const fmt=x=>Math.round(x).toLocaleString()+' ms';
-  const bytes=x=>x?x.toLocaleString()+' B':'unavailable';
-  const cache=n.deliveryType==='cache'||(!n.transferSize&&n.decodedBodySize);
-  $('status').textContent=[n.nextHopProtocol||'Protocol unavailable',cache?'cache indicated':'navigation timing','decoded '+bytes(n.decodedBodySize)].join(' · ');
-  const metrics=[['Encoded body',bytes(n.encodedBodySize)],['First byte',n.responseStart>0?fmt(n.responseStart):'unavailable'],['Download',n.responseStart>0?fmt(n.responseEnd-n.responseStart):'unavailable']];
-  if(n.domainLookupEnd>n.domainLookupStart)metrics.push(['DNS',fmt(n.domainLookupEnd-n.domainLookupStart)]);
-  if(n.connectEnd>n.connectStart)metrics.push(['Connect incl. TLS',fmt(n.connectEnd-n.connectStart)]);
-  for(const [label,value] of metrics){
-   const row=document.createElement('div'),num=document.createElement('b');
-   num.textContent=value;row.append(label,num);$('timings').append(row);
-  }
- });
-})();
-</script>
-<footer><nav aria-label="Contact"><a href="mailto:devshah3@illinois.edu">email</a><a href="https://github.com/CodeRustyPro">github</a><a href="https://www.linkedin.com/in/dev10shah/">linkedin</a><a href="https://x.com/devshahthinks">x</a></nav>
-<a href="https://github.com/CodeRustyPro/coderustypro.github.io">view source ↗</a></footer>
 </main>
+<dialog id="popup" aria-labelledby="dialogTitle">
+ <div class="dialogbar"><h2 id="dialogTitle">Cases</h2><button id="close" aria-label="Close">×</button></div>
+ <div id="contents"></div>
+</dialog>
 </body>
 </html>
 <!--[2J[H
-  [38;5;43m▌ [1;38;5;255mDEV SHAH[0m
-  [38;5;43m▌ [38;5;245msophomore · UIUC · systems & networking[0m
+  [38;5;75m▌ [1;38;5;255mDEV SHAH[0m
+  [38;5;75m▌ [38;5;245msophomore · UIUC · systems & networking[0m
   [38;5;240m────────────────────────────────────────────────────────────[0m
 
-  [1m[38;5;43mBREAK MY WEBSITE[0m
-    [38;5;43m› [0m[1;38;5;255mThe last byte   [0m[38;5;245m· two workers, one chess knight[0m
-    [38;5;245mtry it     [0m[38;5;43m]8;;https://shahdev.me/\shahdev.me]8;;\[0m
-    [38;5;245mlab        [0m[38;5;43m]8;;https://shahdev.me/lab.html\shahdev.me/lab.html]8;;\[0m
+  [1m[38;5;75mPLAY ALIBI[0m
+    [38;5;75m› [0m[1;38;5;255mAlibi           [0m[38;5;245m· seven cases about evidence and failed systems[0m
+    [38;5;245mtry it     [0m[38;5;75m]8;;https://shahdev.me/\shahdev.me]8;;\[0m
+    [38;5;245mportfolio  [0m[38;5;75m]8;;https://shahdev.me/dev.html\shahdev.me/dev.html]8;;\[0m
+    [38;5;245mlab        [0m[38;5;75m]8;;https://shahdev.me/lab.html\shahdev.me/lab.html]8;;\[0m
 
-  [1m[38;5;43mRESEARCH[0m
-    [38;5;43m› [0m[1;38;5;255meBPF / XDP LB   [0m[38;5;245m· Maglev, flow affinity and stale queue reports[0m
-    [38;5;43m› [0m[1;38;5;255mHTTP server     [0m[38;5;245m· from scratch, in C · the whole stack  (wip)[0m
+  [1m[38;5;75mRESEARCH[0m
+    [38;5;75m› [0m[1;38;5;255meBPF / XDP LB   [0m[38;5;245m· Maglev, flow affinity and stale queue reports[0m
+    [38;5;75m› [0m[1;38;5;255mHTTP server     [0m[38;5;245m· from scratch, in C · the whole stack  (wip)[0m
 
-  [1m[38;5;43mPREVIOUSLY BUILT[0m
-    [38;5;43m› [0m[1;38;5;255mUnlimited SAT   [0m[38;5;245m· SAT-prep platform, reached paying users[0m
-    [38;5;43m› [0m[1;38;5;255mOpenFix         [0m[38;5;245m· agentic GitHub issue resolver[0m
-    [38;5;43m› [0m[1;38;5;255mLofi-Study      [0m[38;5;245m· productivity site built around low-fidelity sound[0m
-    [38;5;43m› [0m[1;38;5;255mBhojan          [0m[38;5;245m· an AI calorie tracker[0m
+  [1m[38;5;75mPREVIOUSLY BUILT[0m
+    [38;5;75m› [0m[1;38;5;255mUnlimited SAT   [0m[38;5;245m· SAT-prep platform, reached paying users[0m
+    [38;5;75m› [0m[1;38;5;255mOpenFix         [0m[38;5;245m· agentic GitHub issue resolver[0m
+    [38;5;75m› [0m[1;38;5;255mLofi-Study      [0m[38;5;245m· productivity site built around low-fidelity sound[0m
+    [38;5;75m› [0m[1;38;5;255mBhojan          [0m[38;5;245m· an AI calorie tracker[0m
 
-  [1m[38;5;43mELSEWHERE[0m
+  [1m[38;5;75mELSEWHERE[0m
     [38;5;245m1st [0mAMD AI Design Competition   [38;5;245m2nd [0mFall CTF 2026   [38;5;245mchess [0m~1800 Elo
 
-  [1m[38;5;43mLINKS[0m
-    [38;5;245memail      [0m[38;5;43m]8;;mailto:devshah3@illinois.edu\devshah3@illinois.edu]8;;\[0m
-    [38;5;245mgithub     [0m[38;5;43m]8;;https://github.com/coderustypro\github.com/coderustypro]8;;\[0m
-    [38;5;245mx          [0m[38;5;43m]8;;https://x.com/devshahthinks\x.com/devshahthinks]8;;\[0m
-    [38;5;245mlinkedin   [0m[38;5;43m]8;;https://www.linkedin.com/in/dev10shah/\linkedin.com/in/dev10shah]8;;\[0m
+  [1m[38;5;75mLINKS[0m
+    [38;5;245memail      [0m[38;5;75m]8;;mailto:devshah3@illinois.edu\devshah3@illinois.edu]8;;\[0m
+    [38;5;245mgithub     [0m[38;5;75m]8;;https://github.com/coderustypro\github.com/coderustypro]8;;\[0m
+    [38;5;245mx          [0m[38;5;75m]8;;https://x.com/devshahthinks\x.com/devshahthinks]8;;\[0m
+    [38;5;245mlinkedin   [0m[38;5;75m]8;;https://www.linkedin.com/in/dev10shah/\linkedin.com/in/dev10shah]8;;\[0m
 
   [38;5;240myou ran `curl` on a portfolio · the same bytes are a web page.[0m
-  [38;5;240mopen [38;5;43mhttps://shahdev.me[38;5;240m in a browser[0m  [0m-->
+  [38;5;240mopen [38;5;75mhttps://shahdev.me[38;5;240m in a browser[0m  [0m-->

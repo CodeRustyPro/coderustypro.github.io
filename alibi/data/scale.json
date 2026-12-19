@@ -1,0 +1,32 @@
+[
+  {
+    "n": 2,
+    "grids": 16,
+    "distinct": 15,
+    "provable": 14,
+    "best_guesses": 15,
+    "tied": 2,
+    "proved_pct": 87.5,
+    "best_pct": 93.75
+  },
+  {
+    "n": 3,
+    "grids": 512,
+    "distinct": 328,
+    "provable": 314,
+    "best_guesses": 442,
+    "tied": 48,
+    "proved_pct": 61.33,
+    "best_pct": 86.33
+  },
+  {
+    "n": 4,
+    "grids": 65536,
+    "distinct": 16145,
+    "provable": 22670,
+    "best_guesses": 52997,
+    "tied": 4158,
+    "proved_pct": 34.59,
+    "best_pct": 80.87
+  }
+]

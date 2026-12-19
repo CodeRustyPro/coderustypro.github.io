@@ -1,15 +1,36 @@
-# Dev Shah · [shahdev.me](https://shahdev.me)
+# [Alibi](https://shahdev.me) by Dev Shah
 
-A portfolio with six small experiments. Start with [The last byte](https://shahdev.me/#last-byte). Can two workers deliver one chess knight?
+Seven short puzzles about what an observer can prove when machines fail. Give a verdict, choose evidence, then find an action that works in every compatible history. The [first case](https://shahdev.me/#star) uses recorded HTTP requests and SQLite commits. The other six cases use finite models in `alibi/cases.js`.
+
+The [daily grid](https://shahdev.me/daily.html) asks you to construct a counterexample in the fewest moves. It changes at midnight UTC. The browser groups every 4 × 4 binary grid by its row and column totals. Of 42,866 boards whose top left can change, 39,518 require moving two stars, 3,276 require three, and 72 require four. The calendar rotates through the three pools to include the rarest boards each week.
+
+## Reproduce the [research notes](https://shahdev.me/research.html)
+
+Use Python 3.9+ with SQLite. The first command starts short-lived loopback servers in temporary directories. Output may differ in Python and SQLite version fields.
+
+```sh
+python3 alibi/data/reproduce.py 3
+python3 alibi/data/scale.py
+python3 scripts/benchmark.py > prompts.jsonl
+python3 scripts/benchmark.py score < answers.jsonl
+```
+
+The evaluation set contains a question for each of 16,145 distinct 4 × 4 views. Provide one JSON object per line, e.g. `{"id":0,"answer":"uncertain"}`. Answers must be `saved`, `lost` or `uncertain`. Missing or invalid answers count as incorrect. Duplicate or unknown IDs raise an error. The scorer reports recall by answer class. A constant uncertain answer gets 4,743 correct. No agent results are claimed.
+
+The site serves DM Sans, Barlow Condensed and Caveat locally. License files are in `alibi/fonts/`.
+
+## [Dev Shah and the systems labs](https://shahdev.me/dev.html)
+
+A portfolio with six small experiments. Start with [The last byte](https://shahdev.me/dev.html#last-byte). Can two workers deliver one chess knight?
 
 | Experiment | What actually runs |
 | --- | --- |
-| [The last byte](https://shahdev.me/#last-byte) | Two browser workers transfer UTF-8 bytes. The client can terminate A, let it finish, or check B’s version. |
+| [The last byte](https://shahdev.me/dev.html#last-byte) | Two browser workers transfer UTF-8 bytes. The client can terminate A, let it finish, or check B’s version. |
 | [The immortal connection](https://shahdev.me/lab.html#connection) | An in-memory model of Maglev and flow affinity using generated TCP tuples. |
 | [The herd](https://shahdev.me/lab.html#herd) | A deterministic queue simulation with adjustable reporting delay. |
 | [The missing packet](https://shahdev.me/lab.html#packet) | A simplified duplicate-ACK and retransmission model. |
 | [The 14 KB challenge](https://shahdev.me/lab.html#window) | An illustrative TCP slow-start model with adjustable MSS. |
-| [The journey](https://shahdev.me/#journey) | Actual browser navigation timing for the document, subject to browser reporting and caching. |
+| [The journey](https://shahdev.me/dev.html#journey) | Actual browser navigation timing for the document, subject to browser reporting and caching. |
 
 The static site needs no backend. The four models export their current state as JSON. The browser worker demo runs entirely on the device. The [HTTP replay](https://shahdev.me/replay.html) reuses bytes and headers recorded in three loopback experiments. For a real HTTP exchange, run either local lab below.
 
