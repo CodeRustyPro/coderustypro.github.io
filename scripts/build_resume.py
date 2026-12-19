@@ -37,9 +37,14 @@ a("  " + ACC + "▌ " + WHT + "DEV SHAH" + R)
 a("  " + ACC + "▌ " + DIM + "sophomore · UIUC · systems & networking" + R)
 a("  " + FNT + "─" * 60 + R)
 a("")
-a("  " + B + ACC + "NOW — RESEARCH" + R)
-a(item("eBPF / XDP LB", "kernel packet steering, Maglev hashing  (wip)"))
-a(item("HTTP server", "from scratch, in C — the whole stack  (wip)"))
+a("  " + B + ACC + "BREAK MY WEBSITE" + R)
+a(item("The last byte", "two workers, one chess knight"))
+a(lrow("try it", "shahdev.me", "https://shahdev.me/"))
+a(lrow("lab", "shahdev.me/lab.html", "https://shahdev.me/lab.html"))
+a("")
+a("  " + B + ACC + "RESEARCH" + R)
+a(item("eBPF / XDP LB", "Maglev, flow affinity and stale queue reports"))
+a(item("HTTP server", "from scratch, in C · the whole stack  (wip)"))
 a("")
 a("  " + B + ACC + "PREVIOUSLY BUILT" + R)
 a(item("Unlimited SAT", "SAT-prep platform, reached paying users"))
@@ -56,16 +61,16 @@ a(lrow("github", "github.com/coderustypro", "https://github.com/coderustypro"))
 a(lrow("x", "x.com/devshahthinks", "https://x.com/devshahthinks"))
 a(lrow("linkedin", "linkedin.com/in/dev10shah", "https://www.linkedin.com/in/dev10shah/"))
 a("")
-a("  " + FNT + "you ran `curl` on a portfolio — the same bytes are a web page." + R)
+a("  " + FNT + "you ran `curl` on a portfolio · the same bytes are a web page." + R)
 a("  " + FNT + "open " + ACC + "https://shahdev.me" + FNT + " in a browser" + R)
 
 resume = "\n".join(L)
 
-# Clear screen + scrollback + home, so the HTML curl already dumped is wiped,
+# Clear the visible screen and home the cursor while preserving scrollback,
 # then print the resume on a clean screen. End with a reset (NOT conceal) so the
 # terminal is left clean; the trailing "-->" reads as a pointer arrow after the
 # last line, and also closes the HTML comment for browsers.
-CLEAR = E + "[2J" + E + "[3J" + E + "[H"
+CLEAR = E + "[2J" + E + "[H"
 block = "<!--" + CLEAR + resume + "  " + R + "-->\n"
 
 assert "--" not in resume, "resume must not contain -- (would break the HTML comment)"

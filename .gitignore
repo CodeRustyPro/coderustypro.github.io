@@ -1,2 +1,6 @@
 .DS_Store
 /!
+
+/lab/piece
+__pycache__/
+*.pcap

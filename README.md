@@ -1,0 +1,48 @@
+# Dev Shah · [shahdev.me](https://shahdev.me)
+
+A portfolio with six small experiments. Start with [The last byte](https://shahdev.me/#last-byte). Can two workers deliver one chess knight?
+
+| Experiment | What actually runs |
+| --- | --- |
+| [The last byte](https://shahdev.me/#last-byte) | Two browser workers transfer UTF-8 bytes. The client can terminate A, let it finish, or check B’s version. |
+| [The immortal connection](https://shahdev.me/lab.html#connection) | An in-memory model of Maglev and flow affinity using generated TCP tuples. |
+| [The herd](https://shahdev.me/lab.html#herd) | A deterministic queue simulation with adjustable reporting delay. |
+| [The missing packet](https://shahdev.me/lab.html#packet) | A simplified duplicate-ACK and retransmission model. |
+| [The 14 KB challenge](https://shahdev.me/lab.html#window) | An illustrative TCP slow-start model with adjustable MSS. |
+| [The journey](https://shahdev.me/#journey) | Actual browser navigation timing for the document, subject to browser reporting and caching. |
+
+The static site needs no backend. The four models export their current state as JSON. The browser worker demo runs entirely on the device. The [HTTP replay](https://shahdev.me/replay.html) reuses bytes and headers recorded in three loopback experiments. For a real HTTP exchange, run either local lab below.
+
+## Run the labs
+
+**Browser with local servers.** Use Python 3.9 or newer. No packages, root permissions or accounts needed.
+
+```sh
+python3 lab/last_byte.py
+```
+
+Open the printed loopback URL. In the browser's Network panel, filter for `piece`. Kill A after it has sent two bytes of a three-byte response. The failed request is intentional. Resume from B and inspect the new request, including `Range: bytes=2-`, `If-Range` and the reply's `Content-Range`. A matching copy returns one byte (206). A different version returns a full replacement (200), which the client refuses to splice. Drain lets the first connection finish. One experiment is active at a time. Stop the controller with Ctrl+C.
+
+**C replicas with a Python client.** Run on Linux or macOS with a C compiler and Python 3.9+. The programs bind only to ephemeral loopback ports. Each run starts and stops its own two disposable processes.
+
+```sh
+cc -std=c11 -Wall -Wextra -O2 lab/piece.c -o lab/piece
+python3 lab/run_pair.py kill
+python3 lab/run_pair.py drain
+python3 lab/run_pair.py changed
+```
+
+The C server intentionally implements just the three-byte test fixture and a single range. Keep the lab local. For packet analysis use an isolated machine and its loopback interface. The client prints source ports. Limit any capture to the test connections and keep unrelated traffic out of saved traces.
+
+## Develop
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8000). GitHub Pages serves the files directly. Keep the custom domain in `CNAME`.
+
+Edit the browser content in `index.html` above the closing HTML tag. The terminal view is generated from `scripts/build_resume.py`. After editing either, run the commands below. The generated suffix contains real ANSI escapes in an HTML comment. It clears the visible terminal and resets styling without requesting scrollback deletion.
+
+```sh
+python3 scripts/build_resume.py index.html
+node scripts/check_models.cjs
+```
+
+The website works independently of the [Linux research lab](https://github.com/CodeRustyPro/Maglev-Load-Balancer/tree/d50f902df4aa628d32b8004866d81788004a11b5). Its Maglev model uses the same offsets and skips for IDs 1 through 3. Adding the third backend changes 91 of 251 slots. The queue simulator has a separate workload and its numbers are illustrative. No experiment controls the web host or another visitor’s session.
