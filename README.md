@@ -1,6 +1,6 @@
 # [Alibi](https://shahdev.me) by Dev Shah
 
-Seven short puzzles about what an observer can prove when machines fail. Give a verdict, choose evidence, then find an action that works in every compatible history. The [first case](https://shahdev.me/#star) uses recorded HTTP requests and SQLite commits. The other six cases use finite models in `alibi/cases.js`.
+Seven short puzzles about what an observer can prove when machines fail. In [One latte, please](https://shahdev.me/#coffee), place a pretend order, lose the connection and see the result of each decision in two possible outcomes. The café uses recorded HTTP requests and SQLite writes. Order #42 is request A in the runs labeled None and A. The other six cases use finite models in `alibi/cases.js`.
 
 The [daily grid](https://shahdev.me/daily.html) asks you to construct a counterexample in the fewest moves. It changes at midnight UTC. The browser groups every 4 × 4 binary grid by its row and column totals. Of 42,866 boards whose top left can change, 39,518 require moving two stars, 3,276 require three, and 72 require four. The calendar rotates through the three pools to include the rarest boards each week.
 

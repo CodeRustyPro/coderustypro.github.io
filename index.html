@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alibi · A deduction game by Dev Shah</title>
-<meta name="description" content="Seven systems puzzles. Make a claim, test it against the evidence, and find a fix that works in every possible history.">
+<meta name="description" content="A coffee order goes missing. Can you get exactly one latte? Play seven short mysteries by Dev Shah.">
 <meta property="og:title" content="Alibi · Can you prove what happened?">
 <meta property="og:description" content="A game of deduction about machines that fail. By Dev Shah.">
 <meta property="og:url" content="https://shahdev.me/">
 <meta property="og:type" content="website">
 <link rel="icon" href="alibi/eye.svg">
-<link rel="stylesheet" href="alibi/print.css">
+<link rel="stylesheet" href="alibi/print.css?v=2">
 <link rel="preload" href="alibi/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if(['#last-byte','#journey'].includes(location.hash)||new URLSearchParams(location.search).has('plain')){
  location.replace('dev.html'+location.search+location.hash);
 }
 </script>
-<script defer src="alibi/cases.js"></script>
-<script defer src="alibi/play.js"></script>
+<script defer src="alibi/cases.js?v=2"></script>
+<script defer src="alibi/play.js?v=2"></script>
 </head>
 <body>
 <header class="mast width">
@@ -31,15 +31,16 @@ if(['#last-byte','#journey'].includes(location.hash)||new URLSearchParams(locati
  </nav>
 </header>
 <main class="width">
- <div id="game">
+ <div id="game" class="coffee intro">
   <div class="left">
-   <div class="over"><span id="serial">Case 01 / 07</span><span id="stage">The verdict</span></div>
-   <h1 id="title">The missing star</h1>
-   <div id="story"><p>Four people star a project. The server crashes before anyone gets a reply. When it comes back, only <b>two stars</b> are saved.</p><p>One came from each region. One came from each device type. You’re the <b>West phone</b>.</p></div>
+   <div class="over"><span id="serial">Case 01 / 07</span><span id="stage">The coffee shop</span></div>
+   <h1 id="title">One latte, please.</h1>
+   <div id="story"><p>You’re ordering coffee on your phone. Your goal is to get <b>exactly one latte</b>, even if the app crashes.</p></div>
   </div>
-  <aside id="desk" aria-label="Evidence and scratchpad"></aside>
+  <aside id="desk" aria-label="Café order"><img class="mascot" src="alibi/latte.svg" alt=""></aside>
   <div id="work">
-   <h2 id="question" tabindex="-1">Did your star count?</h2>
+   <div role="status" class="visuallyHidden" id="decision"></div>
+   <h2 id="question" tabindex="-1"></h2>
    <div id="answers"></div>
    <div id="feedback" role="status"></div>
    <div id="controls"></div>

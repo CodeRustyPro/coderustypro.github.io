@@ -1,8 +1,8 @@
 // A case is a finite set of possible histories. Each test is an observation
 // function. Its partitions must be unanimous about the target in every branch.
 function buildCases(recording) {
-  const stars = recording.cases.filter(r=>r.view.total===2 &&
-    r.view.west===1 && r.view.phone===1).reverse();
+  // Isolate request A. The remaining requests never commit in either run.
+  const coffee=recording.cases.filter(r=>r.committed===''||r.committed==='A');
   const times=[];
   for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)times.push({edit:1+x,lock:7+y});
   const latency=[];
@@ -10,29 +10,19 @@ function buildCases(recording) {
     const c=12-a-b;
     if(c>=1&&c<=9)latency.push([a,b,c]);
   }
-  const receipt = r=>r.committed.includes('A');
   const bit = n=>n?'Yes':'No';
   return [
    {
-    id:'star',title:'The missing star',topic:'Databases',art:'star',
-    story:'Four people star a project. The server crashes before anyone gets a reply. When it comes back, only <b>two stars</b> are saved.',
-    clue:'One came from each region. One came from each device type. You’re the <b>West phone</b>.',
-    question:'Did your star count?',choices:['Yes, mine counted','No, mine was lost','There’s no way to tell'],
-    rows:stars,truth:receipt,
-    describe:r=>r.stop?'West phone (you) and East laptop saved.':'West laptop and East phone saved.',
-    explain:'Both diagonals fit. The totals tell you how many stars came from each region and each device, but lose the link between them.',
-    probe:'Which extra count always tells you whether your star survived?',
-    probes:[['Connections that closed',r=>r.replies.length],['Stars from East laptops',r=>Number(r.committed.includes('D'))],['Stars that were lost',r=>4-r.view.total]],
-    lesson:'If the East laptop made it, the other star must be the West phone. One extra bit separates the two runs.',
-    task:'You want exactly one star from you. Each request ID can be saved only once. Your original ID was A. The next attempt will finish.',
-    policies:[['Leave it alone',r=>r.stop===1,'Your star is still missing.'],['Retry with a fresh ID',r=>r.retry_new===1,'You now have two stars.'],['Retry with ID A',r=>r.retry_same===1]],
-    takeaway:'The database accepts A once. Retrying with A fills in a missing star without duplicating one that survived. You can fix both histories without knowing which happened.',
-    note:'Recorded HTTP + SQLite runs', source:'research.html#experiment'
+    id:'coffee',title:'One latte, please.',topic:'Lost replies',
+    story:'You’re ordering coffee on your phone. Your goal is to get <b>exactly one latte</b>, even if the app crashes.',
+    rows:coffee,
+    policies:[['Wait and do nothing','stop'],['Place a new order','retry_new'],['Resend order #42','retry_same']],
+    note:'Inside the experiment',source:'research.html#coffee'
    },{
     id:'clock',title:'The midnight edit',topic:'Clock skew',art:'clock',
     story:'Two machines log an edit and a lock. Their clocks can each be up to <b>two seconds fast or slow</b>, independently.',
     clue:'Both logs use the same date and time zone. Clock errors are whole seconds.',
-    question:'Which event happened first?',choices:['Yes, the edit came first','No, the lock came first','Either order is possible'],
+    question:'Which event happened first?',choices:['The edit','The lock','Either order is possible'],
     rows:times,truth:r=>r.edit<r.lock,
     describe:r=>'Edit at '+r.edit+' s, lock at '+r.lock+' s relative to midnight.',
     facts:[['Edit clock','00:00:01'],['Lock clock','00:00:07'],['Max error','± 2 s each']],
@@ -142,7 +132,11 @@ function testProbe(c,index){
   if(!bad)return {ok:true};
   return {ok:false,key:bad[0],pair:[bad[1].find(target),bad[1].find(r=>!target(r))]};
 }
+function cups(c,index){
+  const field=c.policies[index][1];
+  return c.rows.map(r=>r[field]);
+}
 function failure(c,index){
   return c.rows.find(r=>c.numericPolicy ? !c.pass(r,c.numericPolicy[index][1]) : !c.policies[index][1](r));
 }
-if(typeof module!=='undefined')module.exports={buildCases,verdict,testProbe,failure};
+if(typeof module!=='undefined')module.exports={buildCases,verdict,testProbe,failure,cups};

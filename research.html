@@ -46,8 +46,17 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <div class="over">Research notes · Dev Shah</div>
 <h1>The missing evidence</h1>
 <p class="intro">On a 4 × 4 grid, the best guess gets 81% right. The same clues give a definite answer only 35% of the time.</p>
-<p>Those numbers come from a small counting experiment. To see how it works, start with <a href="./#star">the first puzzle</a>. Spoilers follow.</p>
-<h2>Two stars. No reply.</h2>
+<p>Those numbers come from a small counting experiment. Start with <a href="./#coffee">the coffee order</a> to see why a missing reply matters. Spoilers follow.</p>
+<h2 id="coffee">What happened to order #42?</h2>
+<p>The café is fictional. In the experiment a real HTTP server writes a star to a SQLite database. For the game, one saved star stands for one latte. The order number #42 stands for request A.</p>
+<p>We tried stopping the server just before it saved A and just after. Both times the client saw the connection close without a reply. We then tested what happens if you do nothing, use a new number or use the same number again.</p>
+<table><thead><tr><th>Action</th><th>A missing</th><th>A saved</th></tr></thead><tbody>
+<tr><td>Wait</td><td>0 lattes</td><td>1 latte</td></tr>
+<tr><td>New number</td><td>1 latte</td><td>2 lattes</td></tr>
+<tr class="good"><td>Same number</td><td>1 latte</td><td>1 latte</td></tr></tbody></table>
+<p>The server accepts each number once. A retry with the same number fills in a missing order or leaves an existing order alone. This only works because the server remembers the number and the retry finishes.</p>
+<h2>What if you could see the totals?</h2>
+<p>Now consider four requests together. The coffee game uses the runs labeled None and A below. Two other runs, AD and BC, show how even extra clues can leave the answer open.</p>
 <p>Four people try to star a project. Each request loses its connection. After recovery, the database holds two stars, one from each region and one from each type of device. Did your star count?</p>
 <p>If the database kept the West phone and the East laptop, yes. If it kept the West laptop and the East phone, no. We can produce both outcomes in SQLite. The observer sees the same counts either way.</p>
 <p>Try adding the East laptop count below. It tells you whether the West phone survived, even though you never ask about that phone.</p>

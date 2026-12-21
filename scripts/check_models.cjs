@@ -18,15 +18,21 @@ assert.ok(!html.includes('\x1b[3J'));
 assert.ok(html.endsWith('\x1b[0m-->\n'));
 console.log('Routing, queue model and terminal checks passed.');
 
-const {buildCases,verdict,testProbe,failure}=require('../alibi/cases.js');
+const {buildCases,verdict,testProbe,failure,cups}=require('../alibi/cases.js');
 const recording=require('../alibi/data/runs.json');
 const cases=buildCases(recording);
 assert.equal(recording.cases.length,16);
 assert.equal(new Set(recording.cases.map(r=>r.committed)).size,16);
-assert.deepEqual(cases[0].rows.map(r=>r.committed),['AD','BC']);
+const [coffee,...deductions]=cases;
+assert.equal(coffee.id,'coffee');
+assert.deepEqual(coffee.rows.map(r=>r.committed),['','A']);
+assert.deepEqual(coffee.rows.map(r=>r.replies[0]),['EOF before response','EOF before response']);
+assert.deepEqual(cups(coffee,0),[0,1]);
+assert.deepEqual(cups(coffee,1),[1,2]);
+assert.deepEqual(cups(coffee,2),[1,1]);
 assert.equal(cases.length,7);
-const expected=[[2,1,2],[0,0,2],[2,2,1],[1,1,1],[2,1,2],[2,0,1],[2,1,2]];
-for(const [i,c] of cases.entries()){
+const expected=[[0,0,2],[2,2,1],[1,1,1],[2,1,2],[2,0,1],[2,1,2]];
+for(const [i,c] of deductions.entries()){
   const [truth,measurement,policy]=expected[i];
   assert.equal(verdict(c.rows,c.truth),truth,c.id);
   for(let j=0;j<3;j++){
@@ -52,4 +58,4 @@ for(const {n,answer,par} of pools.flat()){
 }
 const days=Array.from({length:504},(_,day)=>puzzle(day,pools).n);
 assert.equal(new Set(days).size,504);
-console.log('Seven deductions, counterexamples and 42,866 daily grid candidates passed.');
+console.log('Coffee order, six deductions, counterexamples and 42,866 daily grid candidates passed.');

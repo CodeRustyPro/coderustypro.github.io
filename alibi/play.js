@@ -1,21 +1,12 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const abc='ABCD', pad=n=>String(n).padStart(2,'0');
-let cases,c,phase,marks,run,tries,solved=[],keymap=[];
+let cases,c,phase,tries,solved=[],keymap=[];
 try{solved=JSON.parse(localStorage.getItem('alibi:solved:v1'))||[]}catch{}
 if(!Array.isArray(solved))solved=[];
-const names=['West phone, you','West laptop','East phone','East laptop'];
-const star='<svg class="token" viewBox="0 0 80 80" aria-hidden="true"><path d="M39 3 51 27 78 31 58 50 62 77 39 64 15 76 20 49 2 30 28 27Z" fill="#ffdb41" stroke="#112962" stroke-width="3" stroke-linejoin="round"/></svg>';
 const pen=(x,y,s,transform='')=>`<text text-anchor="middle" x="${x}" y="${y}" transform="${transform}">${s}</text>`;
 const lines=d=>'<path d="'+d+'"/>';
 const drawing=body=>'<svg class="drawing" viewBox="0 0 460 446" aria-hidden="true"><g class="sketch">'+body+'</g></svg>';
-function phone(x,y,face,angle){
- return `<g transform="translate(${x} ${y}) rotate(${angle})">
- <path d="M-26 -43Q-26 -49 -19 -49L20 -49Q27 -49 27 -42L27 41Q27 49 20 49L-18 49Q-26 49 -26 42Z" fill="#fffefa"/>
- <path d="M-23 47Q-21 52 -17 52H21Q31 52 31 44L30 -40Q30 -46 24 -48M-21 -37L21 -37 21 34 -21 34ZM-6 -43h11M-29 -32v10M-29 -15v9M30 -21v15"/>
- <circle cx="0" cy="41.5" r="3.2" stroke-width="1.9"/>
- ${face}</g>`;
-}
 function laptop(x,y,face,angle){
  return `<g transform="translate(${x} ${y}) rotate(${angle})">
  <path d="M-48 20 -47 -37Q-47 -42 -41 -42L40 -41Q47 -41 47 -36L48 20L62 36Q61 42 54 42L-55 41Q-62 41 -62 35Z" fill="#fffefa"/>
@@ -26,41 +17,64 @@ function laptop(x,y,face,angle){
 const eyes='<g class="dark"><ellipse cx="-8" cy="-6" rx="2.7" ry="5.3"/><ellipse cx="9" cy="-6" rx="2.7" ry="5.3"/></g>';
 const faceA=eyes+lines('M-8 5Q0 16 9 5');
 const faceB=lines('M-20 -5q6 9 13 0m13 0q6 9 13 0M-5 9h10M-19 -14l10 2m18 0 10 -2');
-const faceC=lines('M-14 -6q4 -8 8 0m11 0 9 -3M-5 7q5 5 10 -1');
-const faceD=eyes+'<circle cx="-10" cy="-5" r="10"/><circle cx="11" cy="-5" r="10"/>'+lines('M-22 -7h-8m52 0h8M-5 13q5 -6 11 0');
-function starBoard(){
- let svg=drawing(
-  '<path d="M95 83Q234 85 410 81M94 236Q254 232 407 235M248 76Q244 208 247 392M96 390Q292 386 408 389M96 81 94 391M408 80Q405 249 408 388" stroke-width="2.25"/>'+
-  pen(168,64,'Phone','rotate(-3 168 64)')+pen(326,64,'Laptop','rotate(2 326 64)')+
-  pen(52,161,'West','rotate(-5 52 161)')+pen(52,315,'East','rotate(-4 52 315)')+
-  phone(172,153,faceA,-6)+laptop(329,158,faceB,3)+phone(170,311,faceC,4)+laptop(327,311,faceD,-3)+
-  '<path d="M97 113q10 16 35 16m-10 -8 10 8 -9 7M145 208l-16 6m62 -6 11 3m-55 1 -7 6" stroke-width="2.5"/>'+
-  pen(76,111,'you','rotate(-10 76 111)')+
-  '<path class="fine" d="M145 418q72 4 139 -2" />'+pen(222,415,'2 stars saved','rotate(-2 222 415)'));
- const interactive=phase===0;
- const squares=names.map((label,i)=>`<button class="device" aria-label="${label}" aria-pressed="false" ${interactive?'':'disabled'}>${star}</button>`).join('');
- $('desk').innerHTML='<div class="paper">'+svg+squares+'</div><div id="under" class="scribble" aria-live="polite"></div>';
- const buttons=[...document.querySelectorAll('.device')];
- function update(){
-  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(marks.includes(abc[i]))));
-  if(!interactive)return;
-  const match=c.rows.some(r=>r.committed===marks.slice().sort().join(''));
-  $('under').textContent=marks.length===0?'Tap two devices to try a theory.':marks.length===1?'Place one more star.':match?'That fits the evidence.':'Check the rows and columns.';
- }
- buttons.forEach((el,i)=>el.onclick=()=>{
-  const letter=abc[i];
-  if(marks.includes(letter))marks=marks.filter(x=>x!==letter);
-  else{if(marks.length===2)marks.shift();marks.push(letter)}
-  update();
- });
- if(!interactive)marks=c.rows[run].committed.split('');
- update();
- if(!interactive){
-  $('under').className='steer';
-  $('under').innerHTML='<span>Run '+(run+1)+' / 2 · '+(c.rows[run].stop?'yours saved':'yours lost')+'</span><button>Flip runs ⇄</button>';
-  $('under').querySelector('button').onclick=()=>{run=1-run;starBoard();$('under').querySelector('button').focus({preventScroll:true})};
- }
+// Let the player try the same action against both recorded outcomes.
+function startCoffee(){
+ progress();
+ $('game').className='coffee intro';
+ $('decision').textContent='';
+ $('stage').textContent='The coffee shop';
+ $('desk').innerHTML='<img class="mascot" src="alibi/latte.svg" alt="">';
+ setQuestion('');
+ answerOptions([],null);
+ $('feedback').textContent='';
+ next('Order a latte',placeOrder);
+ $('controls').insertAdjacentHTML('beforeend','<small>Just a game. No real purchase.</small>');
 }
+function placeOrder(){
+ $('game').className='coffee lost';
+ $('decision').textContent='Connection lost. The café may or may not have saved order 42. The barista makes one latte per order number.';
+ $('stage').textContent='Order #42';
+ $('title').textContent='Connection lost.';
+ $('story').innerHTML='<p>Your phone went offline just after you tapped. The café might have saved your order, but you never got a reply.</p><p>You’re back online. The barista makes <b>one latte per order number</b>.</p>';
+ $('desk').innerHTML='<div class="slip"><div class="ticketHead">ALIBI CAFÉ</div><div class="ticketLine"><span>Order #42</span><span>To go</span></div><div class="ticketLine"><b>1 × Latte</b><span>Regular</span></div><div class="stamp">No confirmation</div></div>';
+ $('controls').replaceChildren();
+ setQuestion('How do you get exactly one latte?');
+ answerOptions(c.policies.map(p=>p[0]),tryOrder);
+ focusWork();
+}
+function tryOrder(index){
+ const counts=cups(c,index);
+ const ok=counts.every(n=>n===1);
+ const captions=['If #42 was missing','If #42 was saved'];
+ const outcomes=counts.map((n,i)=>{
+  const image='<img src="alibi/latte.svg" alt="">';
+  return '<div class="outcome"><div><span>'+captions[i]+'</span><strong class="'+(n===1?'good':'bad')+'">'+(n===0?'No coffee':n===1?'1 latte':'2 lattes')+'</strong></div><div class="cups">'+(n?image.repeat(n):'<span aria-hidden="true">∅</span>')+'</div></div>';
+ });
+ $('game').className='coffee result';
+ const label=c.policies[index][0];
+ $('desk').innerHTML='<div class="slip"><div class="ticketHead">ALIBI CAFÉ</div><div class="ticketLine"><b>'+label+'</b></div>'+outcomes.join('')+'</div>';
+ $('decision').textContent=label+'. '+captions.map((caption,i)=>caption+', '+counts[i]+' '+(counts[i]===1?'latte':'lattes')).join('. ');
+ $('stage').textContent=ok?'Case closed':'Try again';
+ $('title').textContent=ok?'One either way.':index===0?'You might get none.':'You might get two.';
+ $('story').innerHTML='<p>'+[
+  'The connection could have dropped <b>before the café got #42</b>. If you wait, nobody makes your coffee.',
+  'The café could have saved <b>#42</b> before the connection dropped. A new order gets number <b>#43</b>. Now the barista makes both.',
+  'If #42 was missing, the café adds it. If #42 was already there, the café ignores the repeat. You get <b>one latte</b> in both cases.'
+ ][index]+'</p>';
+ if(ok){
+  saveSolved();
+  answerOptions([],null);
+  setQuestion('Why did that work?');
+  $('feedback').innerHTML='<p>A missing reply leaves you guessing. Reusing the order number makes it safe to try again. Engineers call this <b>idempotency</b>.</p><p><a href="'+c.source+'">'+c.note+' →</a></p>';
+  offerNext();
+ }else{
+  setQuestion('What else could you try?');
+  keymap[index].disabled=true;
+  keymap[index].classList.add('wrong');
+ }
+ focusWork();
+}
+
 function clock(x,time){
  const hand=time===1?'M0 0 6 -51':'M0 0 36 -40';
  return `<g transform="translate(${x} 122)"><circle r="62"/><circle r="66" stroke-width="1.5"/>${Array.from({length:12},(_,i)=>'<path d="M0 -61v6" transform="rotate('+i*30+')"/>').join('')}<path d="M0 -33V0M0 0V-46" stroke-width="5"/><path d="${hand}" stroke-width="1.8"/><circle class="dark" r="4"/></g>`;
@@ -77,17 +91,25 @@ function art(id){
  }
 }
 function board(){
- if(c.id==='star')return starBoard();
  $('desk').innerHTML='<div class="paper">'+drawing(art(c.art))+'<div class="sheetCopy">'+c.facts.map(([k,v])=>'<div class="'+(v.length>18?'long':'')+'"><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div></div><div class="scribble">From the case file</div>';
 }
 function start(){
- c=cases.find(k=>k.id===location.hash.slice(1))||cases[0];
+ if(['#last-byte','#journey'].includes(location.hash)){
+  location.replace('dev.html'+location.search+location.hash);
+  return;
+ }
+ const id=location.hash==='#star'?'coffee':location.hash.slice(1);
+ c=cases.find(k=>k.id===id)||cases[0];
+ $('game').className=c.id==='coffee'?'coffee':'';
+ $('desk').setAttribute('aria-label',c.id==='coffee'?'Café order':'Case evidence');
  document.title=c.title+' · Alibi by Dev Shah';
  $('serial').textContent='Case '+pad(cases.indexOf(c)+1)+' / '+pad(cases.length);
  $('title').textContent=c.title;
- $('story').innerHTML='<p>'+c.story+'</p><p>'+c.clue+'</p>';
- phase=0;tries=0;run=0;marks=[];
- render(false);window.scrollTo(0,0);
+ $('story').innerHTML='<p>'+c.story+'</p>'+(c.clue?'<p>'+c.clue+'</p>':'');
+ phase=0;tries=0;
+ if(c.id==='coffee')startCoffee();
+ else render(false);
+ window.scrollTo(0,0);
 }
 function setQuestion(text){$('question').textContent=text}
 function answerOptions(list,fn){
@@ -126,7 +148,6 @@ function respond(index){
  const right=verdict(c.rows,c.truth);
  if(right!==index)tries++;
  phase=1;
- if(c.id==='star')run=index===0?1:0;
  board();
  $('stage').textContent='The proof';
  let records=c.rows.length<=2 ? c.rows : right===2?[c.rows.find(c.truth),c.rows.find(r=>!c.truth(r))]:[];
@@ -154,13 +175,25 @@ function applyPolicy(i,el){
   return wrong(el,c.describe(bad)+' '+c.policies[i][2]);
  }
  phase=5;
+ saveSolved();
+ render(true);
+}
+function saveSolved(){
  solved=Array.from(new Set([...solved,c.id]));
  try{localStorage.setItem('alibi:solved:v1',JSON.stringify(solved))}catch{}
- render(true);
+ progress();
+}
+function progress(){
+ $('progress').textContent=solved.length?solved.length+'/'+cases.length:'';
+}
+function offerNext(){
+ const remaining=cases.slice(cases.indexOf(c)+1).concat(cases).find(k=>!solved.includes(k.id));
+ if(remaining)next('Next case · '+remaining.title,()=>location.hash=remaining.id);
+ else next('All seven solved · Play the daily grid',()=>location.href='daily.html');
 }
 function render(focus){
  $('answers').replaceChildren();$('feedback').textContent='';$('controls').replaceChildren();keymap=[];
- $('progress').textContent=solved.length?solved.length+'/'+cases.length:'';
+ progress();
  board();
  if(phase===0){
   $('stage').textContent='The verdict';setQuestion(c.question);
@@ -175,9 +208,7 @@ function render(focus){
   $('stage').textContent='Case closed';
   setQuestion(tries?'Case closed.':'Solved on the first try.');
   $('feedback').innerHTML='<p>'+c.takeaway+'</p><p class="runTitle">'+(c.source?'<a href="'+c.source+'">'+c.note+' →</a>':c.rows.length+' modeled histories checked')+'</p>';
-  const remaining=cases.slice(cases.indexOf(c)+1).concat(cases).find(k=>!solved.includes(k.id));
-  if(remaining)next('Next case · '+remaining.title,()=>location.hash=remaining.id);
-  else next("All seven solved · Play the daily grid",()=>location.href="daily.html");
+  offerNext();
  }
  if(focus)focusWork();
 }
@@ -189,7 +220,7 @@ function openBook(){
  modal('Casebook',cases.map((item,i)=>'<a class="caseLink" href="#'+item.id+'"><small>'+pad(i+1)+'</small><span>'+item.title+(solved.includes(item.id)?' ✓':'')+'</span><em>'+item.topic+'</em></a>').join('')+'<p><a href="daily.html">Daily grid · 4 × 4 →</a></p><p><a href="research.html">Read the research notes →</a></p>');
  document.querySelectorAll('.caseLink').forEach(a=>a.onclick=()=>{$('popup').close();if(location.hash===a.hash)start()});
 }
-$('rules').onclick=()=>modal('How to play','<p>There’s no secret answer to guess. A verdict has to hold in every history that fits the evidence.</p><ol><li><b>Make a call.</b> If two different answers fit, say so. In case 1 you can tap the devices to test a theory.</li><li><b>Test it.</b> Pick a measurement that resolves the uncertainty, or prove the tightest bound.</li><li><b>Fix it.</b> Your action must work in every original history. If it fails, you’ll see a counterexample.</li></ol><p>Use A, B or C to choose. Solved cases stay in this browser. The first case uses recorded executions. The other six are small, finite models.</p><p><a href="research.html">Behind the game</a> · <a href="dev.html">More from Dev</a></p>');
+$('rules').onclick=()=>modal('How to play','<p>Start by ordering a pretend latte. When the connection drops, pick what to do next. The game tries your choice twice, once if the café got your order and once if it didn’t. Can you get one latte either way?</p><p>In the other six stories you’ll work out what happened, choose a clue, then find a fix. If two explanations fit, you can say so.</p><p>Tap a choice or use A, B or C. This browser remembers solved cases. The daily grid is a separate puzzle.</p><p><a href="research.html">Behind the game</a> · <a href="dev.html">More from Dev</a></p>');
 $('close').onclick=()=>$('popup').close();
 $('popup').onclick=e=>{if(e.target===$('popup')){
  const r=e.target.getBoundingClientRect();
@@ -206,6 +237,7 @@ document.addEventListener('keydown',e=>{
 });
 fetch('alibi/data/runs.json').then(r=>r.json()).then(data=>{
  cases=buildCases(data);
+ solved=cases.filter(item=>solved.includes(item.id)).map(item=>item.id);
  $('book').onclick=openBook;$('again').onclick=start;
  addEventListener('hashchange',start);start();
 }).catch(()=>{$('feedback').innerHTML='Could not load the runs. <a href="./">Reload</a> or <a href="research.html">read the evidence</a>.'});
