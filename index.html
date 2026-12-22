@@ -2,92 +2,324 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alibi · A deduction game by Dev Shah</title>
-<meta name="description" content="A coffee order goes missing. Can you get exactly one latte? Play seven short mysteries by Dev Shah.">
-<meta property="og:title" content="Alibi · Can you prove what happened?">
-<meta property="og:description" content="A game of deduction about machines that fail. By Dev Shah.">
-<meta property="og:url" content="https://shahdev.me/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev Shah</title>
+<meta name="description" content="Dev Shah — UIUC. Systems & networking. This page reports how it reached you.">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
-<link rel="icon" href="alibi/eye.svg">
-<link rel="stylesheet" href="alibi/print.css?v=2">
-<link rel="preload" href="alibi/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-if(['#last-byte','#journey'].includes(location.hash)||new URLSearchParams(location.search).has('plain')){
- location.replace('dev.html'+location.search+location.hash);
-}
-</script>
-<script defer src="alibi/cases.js?v=2"></script>
-<script defer src="alibi/play.js?v=2"></script>
+<meta property="og:url" content="https://shahdev.me/">
+<meta property="og:title" content="Dev Shah">
+<meta property="og:description" content="Sophomore at UIUC — systems & networking. This page reports how it reached you.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dev Shah">
+<meta name="twitter:description" content="Sophomore at UIUC — systems & networking. This page reports how it reached you.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2214%22>↹</text></svg>">
+<style>
+  :root{
+    --bg:#0b0c0e; --fg:#d7dae0; --dim:#7c8290; --faint:#3a3f48;
+    --accent:#58d6b8; --line:#1a1d22; --ok:#58d6b8; --warn:#e8b14c;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f7f8fa; --fg:#1b1e24; --dim:#5b616c; --faint:#c7ccd4;
+      --accent:#0a8f74; --line:#e4e7ec; --ok:#0a8f74; --warn:#9a6a05;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f8fa; --fg:#1b1e24; --dim:#5b616c; --faint:#c7ccd4;
+    --accent:#0a8f74; --line:#e4e7ec; --ok:#0a8f74; --warn:#9a6a05;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--fg);
+    font:15px/1.55 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    padding:clamp(1rem,3vw,2rem) 16px; display:flex; justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  main{width:100%;max-width:70ch}
+  a{color:var(--fg);text-underline-offset:3px;text-decoration-color:var(--faint)}
+  a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+
+  /* header: name on the left, links across from it */
+  .idrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem 1.2rem}
+  h1{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+  h1 .caret{color:var(--accent)}
+  .name-text{cursor:default}
+  .toplinks{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-size:.82rem}
+  .toplinks a{color:var(--dim)}
+  .toplinks a:hover{color:var(--accent)}
+  .pitch{color:var(--dim);margin:.5rem 0 0;line-height:1.5}
+  .pitch b{color:var(--fg);font-weight:600}
+
+  section{margin:1.15rem 0}
+  .label{color:var(--dim);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.45rem}
+  ul{list-style:none}
+  .wins li{padding:.1rem 0}
+  .wins li::before{content:"— ";color:var(--faint)}
+  .wins b{font-weight:600}
+  .wins .q{color:var(--dim)}
+
+  /* the receipt */
+  .receipt{
+    border:1px solid var(--line); border-radius:7px; padding:.85rem 1rem;
+    color:var(--dim); font-size:.82rem; white-space:pre-wrap; word-break:break-word;
+    background:color-mix(in srgb,var(--fg) 3%,transparent); min-height:4.6em;
+  }
+  .receipt b{color:var(--fg);font-weight:600}
+  .receipt .ok{color:var(--ok)} .receipt .warn{color:var(--warn)} .receipt .k{color:var(--accent)}
+  .receipt [title]{text-decoration:underline dotted var(--faint);text-underline-offset:3px}
+  details.about{margin-top:.55rem;font-size:.8rem}
+  details.about summary{cursor:pointer;color:var(--accent);list-style:none;display:inline-flex;gap:.4rem;align-items:center;user-select:none;width:fit-content}
+  details.about summary::-webkit-details-marker{display:none}
+  details.about summary::before{content:"ⓘ"}
+  details.about[open] summary::before{content:"×"}
+  details.about p{margin:.55rem 0 0;color:var(--dim);line-height:1.6;max-width:62ch}
+  details.about code{color:var(--accent)}
+  .controls{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.5rem;font-size:.78rem}
+  .controls button{font:inherit;font-size:.78rem;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:5px;padding:.3rem .7rem;cursor:pointer}
+  .controls button:hover{color:var(--accent);border-color:var(--accent)}
+  footer{margin-top:1.4rem;color:var(--faint);font-size:.75rem}
+  footer a{color:var(--faint)}
+  footer code{color:var(--dim)}
+
+  /* cursor + reveal + per-line trace animation (all cosmetic, opt-out below) */
+  .cursor{display:inline-block;width:.5ch;background:var(--accent);animation:blink 1.1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  .reveal{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes fadein{to{opacity:1}}
+  .rline{opacity:0;animation:fadein .32s ease forwards}
+  @media (prefers-reduced-motion:reduce){
+    .cursor{animation:none}
+    .reveal{animation:none}
+    .rline{opacity:1;animation:none}
+  }
+</style>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
-<header class="mast width">
- <a href="./" class="logo" aria-label="Alibi home"><img alt="" width="66" height="45" src="alibi/eye.svg">ALIBI</a>
- <nav>
-  <button class="text" id="book">Cases <span id="progress"></span></button>
-  <a href="daily.html">Daily grid</a>
-  <button class="text" id="rules">How to play</button>
-  <a href="dev.html">Dev Shah</a>
- </nav>
-</header>
-<main class="width">
- <div id="game" class="coffee intro">
-  <div class="left">
-   <div class="over"><span id="serial">Case 01 / 07</span><span id="stage">The coffee shop</span></div>
-   <h1 id="title">One latte, please.</h1>
-   <div id="story"><p>You’re ordering coffee on your phone. Your goal is to get <b>exactly one latte</b>, even if the app crashes.</p></div>
-  </div>
-  <aside id="desk" aria-label="Café order"><img class="mascot" src="alibi/latte.svg" alt=""></aside>
-  <div id="work">
-   <div role="status" class="visuallyHidden" id="decision"></div>
-   <h2 id="question" tabindex="-1"></h2>
-   <div id="answers"></div>
-   <div id="feedback" role="status"></div>
-   <div id="controls"></div>
-   <noscript><p>Playing needs JavaScript. You can still <a href="research.html">read the evidence</a> or <a href="dev.html">meet Dev</a>.</p></noscript>
-  </div>
- </div>
- <div class="bottom">
-  <button class="text" id="again"><span aria-hidden="true">↺</span> Restart</button>
-  <button class="text" id="share">Copy case link</button>
-  <a href="research.html">Research notes <span aria-hidden="true">→</span></a>
- </div>
+<main>
+  <!-- First paint is plain content: works JS-off, reader mode, print, screen readers. -->
+  <header class="reveal" style="animation-delay:.02s">
+    <h1><span class="caret">&gt;</span> <span class="name-text">dev shah</span></h1>
+    <p class="pitch">sophomore at UIUC · systems &amp; networking.</p>
+  </header>
+
+  <section class="reveal" style="animation-delay:.09s">
+    <div class="label">now — research</div>
+    <ul class="wins">
+      <li><b>eBPF / XDP load balancer</b> — kernel-level packet steering with Maglev consistent hashing <span class="q">(in progress)</span></li>
+      <li><b>from-scratch HTTP server</b> — in C, learning the stack end to end <span class="q">(in progress)</span></li>
+    </ul>
+  </section>
+
+  <section class="reveal" style="animation-delay:.15s">
+    <div class="label">previously built</div>
+    <ul class="wins">
+      <li><b>Unlimited SAT</b> — an SAT-prep platform with paying users</li>
+      <li><b>OpenFix</b> — agentic GitHub issue resolver</li>
+      <li><b>Lofi-Study</b> — a productivity site built around low-fidelity sound</li>
+      <li><b>Bhojan</b> — an AI calorie tracker</li>
+    </ul>
+    <p class="pitch">1st prize — AMD AI Design Competition · 2nd place — Fall CTF 2026 · chess ~1800 Elo</p>
+  </section>
+
+  <section class="reveal" style="animation-delay:.27s">
+    <div class="label"><marquee>how this page reached you</marquee></div>
+    <pre class="receipt" id="receipt" aria-live="polite">this box fills in with your browser's own timing of this page — needs JavaScript.<span class="cursor" aria-hidden="true"> </span></pre>
+    <details class="about">
+      <summary>what am I looking at?</summary>
+      <p>This page arrives in a single network round trip — about 6&nbsp;KB, no web
+      fonts, no frameworks, nothing fetched before it paints — and the box above is
+      built from <em>your</em> browser's real timing of that delivery. The
+      <code>XDP_PASS → maglev</code> line runs a genuine Maglev consistent-hashing
+      table, the same algorithm as the load balancer I'm building: it pins you to a
+      stable backend, and if you kill one, only ~1/N of visitors move. Hover the
+      underlined terms, or try the buttons.</p>
+    </details>
+    <div class="controls" id="controls" hidden>
+      <button id="kill" type="button">kill a backend</button>
+      <button id="reroll" type="button">new visitor id</button>
+      <button id="theme" type="button">toggle theme</button>
+    </div>
+  </section>
+
+  <nav class="reveal" style="animation-delay:.33s">
+    <div class="label">links</div>
+    <div class="toplinks">
+      <a href="mailto:devshah3@illinois.edu">email</a>
+      <a href="https://github.com/coderustypro" rel="noopener">github</a>
+      <a href="https://x.com/devshahthinks" rel="noopener">x</a>
+      <a href="https://www.linkedin.com/in/dev10shah/" rel="noopener">linkedin</a>
+      <a href="blogs.html">blog</a>
+    </div>
+  </nav>
+
+  <footer class="reveal" style="animation-delay:.38s">
+    one round trip · <a href="?plain">plain mode</a> · psst — <code>curl -L shahdev.me</code>
+  </footer>
 </main>
-<dialog id="popup" aria-labelledby="dialogTitle">
- <div class="dialogbar"><h2 id="dialogTitle">Cases</h2><button id="close" aria-label="Close">×</button></div>
- <div id="contents"></div>
-</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var receipt = document.getElementById("receipt");
+  var plain = new URLSearchParams(location.search).has("plain");
+  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  /* ---------- Maglev consistent-hashing table (verified: balanced, ~1/N disruption) ---------- */
+  var M = 65537; // prime lookup-table size, real Maglev default
+  function fnv(s, seed){ var h = seed>>>0; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h>>>0; }
+  function buildTable(backends){
+    var N = backends.length;
+    var perm = backends.map(function(b){ return {offset: fnv(b,0x811c9dc5)%M, skip: fnv(b,0xcbf29ce4)%(M-1)+1}; });
+    var next = new Array(N).fill(0), entry = new Int32Array(M).fill(-1), n = 0;
+    for(;;){ for(var i=0;i<N;i++){ var c=(perm[i].offset+next[i]*perm[i].skip)%M;
+      while(entry[c]>=0){ next[i]++; c=(perm[i].offset+next[i]*perm[i].skip)%M; }
+      entry[c]=i; next[i]++; n++; if(n===M) return entry; } }
+  }
+  var ALL = ["backend-0","backend-1","backend-2","backend-3","backend-4"];
+  var live = ALL.slice();
+  var VIEWS = ["plain","hexdump","objdump","man-page","rfc"];
+
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  function visitorId(fresh){
+    var id = fresh ? null : store("vid");
+    if(!id){ id = (Math.random().toString(36).slice(2) + Date.now().toString(36)); store("vid", id); }
+    return id;
+  }
+  function assign(id, backends){
+    var table = buildTable(backends);
+    var slot = fnv(id, 0x2545f491) % M;
+    var idx = table[slot];
+    return { slot: slot, backend: backends[idx], idxOfAll: ALL.indexOf(backends[idx]) };
+  }
+
+  /* ---------- the delivery receipt, from this visitor's real navigation timing ---------- */
+  function ms(x){ return x > 0 ? Math.round(x) + "ms" : "0ms"; }
+  function timing(){
+    var nav = performance.getEntriesByType("navigation")[0];
+    if(!nav) return null;
+    return {
+      dns:  nav.domainLookupEnd - nav.domainLookupStart,
+      tcp:  (nav.secureConnectionStart > 0 ? nav.secureConnectionStart : nav.connectEnd) - nav.connectStart,
+      tls:  nav.secureConnectionStart > 0 ? nav.connectEnd - nav.secureConnectionStart : 0,
+      ttfb: nav.responseStart - nav.requestStart,
+      transfer: nav.transferSize, encoded: nav.encodedBodySize, decoded: nav.decodedBodySize,
+      proto: nav.nextHopProtocol || "",
+      warm: nav.connectStart === nav.connectEnd,   // connection reused — no new handshake
+      cached: nav.transferSize === 0 && nav.decodedBodySize > 0
+    };
+  }
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+
+  function buildLines(){
+    var t = timing(), id = visitorId(false), a = assign(id, live), lines = [];
+    if(!t){
+      lines.push("Navigation Timing unavailable in this browser.");
+    } else if(t.cached || (t.encoded === 0 && t.dns === 0 && t.ttfb === 0)){
+      lines.push("served from cache — <span class='ok'>0 RTT</span> (nothing crossed the network)");
+    } else {
+      var wire = t.transfer || t.encoded || 0, fits = wire > 0 && wire <= 14600;
+      var proto = t.proto ? " · <b>"+esc(t.proto)+"</b>" : "";
+      if(t.warm){
+        lines.push("warm connection — reused, no new handshake"+proto+" · TTFB <b>"+ms(t.ttfb)+"</b>");
+      } else {
+        lines.push("DNS <b>"+ms(t.dns)+"</b> · TCP <b>"+ms(t.tcp)+"</b> · TLS <b>"+ms(t.tls)+"</b>"+proto+" · TTFB <b>"+ms(t.ttfb)+"</b>");
+      }
+      lines.push("<b>"+(wire?wire.toLocaleString():"?")+" B</b> on the wire"+(t.decoded?" ("+t.decoded.toLocaleString()+" B decoded)":"")+" — "+(fits
+        ? "<span class='ok' title='The whole document fit inside the TCP initial congestion window (~14,600 B = 10 segments × 1460 B), so it arrived in a single round trip.'>fits one round trip ✓</span> (≤ 14,600 B initcwnd)"
+        : "<span class='warn'>"+(wire?"over initcwnd":"size hidden by browser")+"</span>"));
+    }
+    lines.push("");
+    lines.push("<span class='k' title='eXpress Data Path: an eBPF hook that steers packets in the kernel, before the normal network stack. XDP_PASS = let this one through.'>XDP_PASS</span> → "+
+      "<span title='Maglev consistent hashing (Google): a lookup table that pins each visitor to a stable backend and barely reshuffles when one is added or removed.'>maglev["+a.slot+"]</span> → "+
+      "<b>"+esc(a.backend)+"</b> of "+live.length);
+    lines.push("<span style='color:var(--faint)'>visitor "+esc(id.slice(0,12))+" · every visitor is hashed to a stable backend</span>");
+    return lines;
+  }
+
+  function renderReceipt(animate){
+    var lines = buildLines();
+    if(animate && !plain && !reduce){
+      receipt.innerHTML = lines.map(function(l,i){ return "<span class='rline' style='animation-delay:"+(i*70)+"ms'>"+(l===""?" ":l)+"</span>"; }).join("\n");
+    } else {
+      receipt.innerHTML = lines.join("\n");
+    }
+    document.getElementById("controls").hidden = false;
+  }
+
+  /* ---------- controls ---------- */
+  function killBackend(){
+    if(live.length <= 2){ live = ALL.slice(); renderReceipt(false); return; }
+    var id = visitorId(false);
+    var mineBefore = assign(id, live).backend;
+    var before = buildTable(live), victim = live[live.length-1], after = live.slice(0,-1), afterT = buildTable(after);
+    var moved = 0;
+    for(var i=0;i<M;i++){ if(live[before[i]] !== after[afterT[i]]) moved++; }
+    live = after;
+    var mineAfter = assign(id, live).backend;
+    renderReceipt(false);
+    var personal = (mineBefore === mineAfter)
+      ? "you were on <b>"+esc(mineBefore)+"</b> — you stayed put <span class='ok'>✓</span>"
+      : "you were on <b>"+esc(mineBefore)+"</b> → rerouted to <b>"+esc(mineAfter)+"</b>";
+    receipt.innerHTML += "\n<span class='warn'>killed "+victim+"</span> — "+personal+"  ("+(100*moved/M).toFixed(1)+"% of visitors moved)";
+  }
+
+  document.getElementById("kill").addEventListener("click", killBackend);
+  document.getElementById("reroll").addEventListener("click", function(){ visitorId(true); live = ALL.slice(); renderReceipt(false); });
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme") ||
+              (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    var next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next); store("theme", next);
+  });
+  // theme restore now runs in a <head> script, before first paint
+
+  /* ---------- name scramble on hover (cheap, no deps) ---------- */
+  (function(){
+    var el = document.querySelector(".name-text");
+    if(!el || reduce) return;
+    var orig = el.textContent, chars = "▓▒░>_/\\$10x", busy = false;
+    el.addEventListener("mouseenter", function(){
+      if(busy) return; busy = true; var it = 0;
+      var iv = setInterval(function(){
+        el.textContent = orig.split("").map(function(c,i){ return (i<it || c===" ") ? orig[i] : chars[Math.random()*chars.length|0]; }).join("");
+        if(it >= orig.length){ clearInterval(iv); busy = false; el.textContent = orig; }
+        it += 1/2;
+      }, 35);
+    });
+  })();
+
+  window.addEventListener("load", function(){ renderReceipt(true); });
+})();
+</script>
 </body>
 </html>
-<!--[2J[H
-  [38;5;75m▌ [1;38;5;255mDEV SHAH[0m
-  [38;5;75m▌ [38;5;245msophomore · UIUC · systems & networking[0m
+<!--[2J[3J[H
+  [38;5;43m▌ [1;38;5;255mDEV SHAH[0m
+  [38;5;43m▌ [38;5;245msophomore · UIUC · systems & networking[0m
   [38;5;240m────────────────────────────────────────────────────────────[0m
 
-  [1m[38;5;75mPLAY ALIBI[0m
-    [38;5;75m› [0m[1;38;5;255mAlibi           [0m[38;5;245m· seven cases about evidence and failed systems[0m
-    [38;5;245mtry it     [0m[38;5;75m]8;;https://shahdev.me/\shahdev.me]8;;\[0m
-    [38;5;245mportfolio  [0m[38;5;75m]8;;https://shahdev.me/dev.html\shahdev.me/dev.html]8;;\[0m
-    [38;5;245mlab        [0m[38;5;75m]8;;https://shahdev.me/lab.html\shahdev.me/lab.html]8;;\[0m
+  [1m[38;5;43mNOW — RESEARCH[0m
+    [38;5;43m› [0m[1;38;5;255meBPF / XDP LB   [0m[38;5;245m· kernel packet steering, Maglev hashing  (wip)[0m
+    [38;5;43m› [0m[1;38;5;255mHTTP server     [0m[38;5;245m· from scratch, in C — the whole stack  (wip)[0m
 
-  [1m[38;5;75mRESEARCH[0m
-    [38;5;75m› [0m[1;38;5;255meBPF / XDP LB   [0m[38;5;245m· Maglev, flow affinity and stale queue reports[0m
-    [38;5;75m› [0m[1;38;5;255mHTTP server     [0m[38;5;245m· from scratch, in C · the whole stack  (wip)[0m
+  [1m[38;5;43mPREVIOUSLY BUILT[0m
+    [38;5;43m› [0m[1;38;5;255mUnlimited SAT   [0m[38;5;245m· SAT-prep platform, reached paying users[0m
+    [38;5;43m› [0m[1;38;5;255mOpenFix         [0m[38;5;245m· agentic GitHub issue resolver[0m
+    [38;5;43m› [0m[1;38;5;255mLofi-Study      [0m[38;5;245m· productivity site built around low-fidelity sound[0m
+    [38;5;43m› [0m[1;38;5;255mBhojan          [0m[38;5;245m· an AI calorie tracker[0m
 
-  [1m[38;5;75mPREVIOUSLY BUILT[0m
-    [38;5;75m› [0m[1;38;5;255mUnlimited SAT   [0m[38;5;245m· SAT-prep platform, reached paying users[0m
-    [38;5;75m› [0m[1;38;5;255mOpenFix         [0m[38;5;245m· agentic GitHub issue resolver[0m
-    [38;5;75m› [0m[1;38;5;255mLofi-Study      [0m[38;5;245m· productivity site built around low-fidelity sound[0m
-    [38;5;75m› [0m[1;38;5;255mBhojan          [0m[38;5;245m· an AI calorie tracker[0m
-
-  [1m[38;5;75mELSEWHERE[0m
+  [1m[38;5;43mELSEWHERE[0m
     [38;5;245m1st [0mAMD AI Design Competition   [38;5;245m2nd [0mFall CTF 2026   [38;5;245mchess [0m~1800 Elo
 
-  [1m[38;5;75mLINKS[0m
-    [38;5;245memail      [0m[38;5;75m]8;;mailto:devshah3@illinois.edu\devshah3@illinois.edu]8;;\[0m
-    [38;5;245mgithub     [0m[38;5;75m]8;;https://github.com/coderustypro\github.com/coderustypro]8;;\[0m
-    [38;5;245mx          [0m[38;5;75m]8;;https://x.com/devshahthinks\x.com/devshahthinks]8;;\[0m
-    [38;5;245mlinkedin   [0m[38;5;75m]8;;https://www.linkedin.com/in/dev10shah/\linkedin.com/in/dev10shah]8;;\[0m
+  [1m[38;5;43mLINKS[0m
+    [38;5;245memail      [0m[38;5;43m]8;;mailto:devshah3@illinois.edu\devshah3@illinois.edu]8;;\[0m
+    [38;5;245mgithub     [0m[38;5;43m]8;;https://github.com/coderustypro\github.com/coderustypro]8;;\[0m
+    [38;5;245mx          [0m[38;5;43m]8;;https://x.com/devshahthinks\x.com/devshahthinks]8;;\[0m
+    [38;5;245mlinkedin   [0m[38;5;43m]8;;https://www.linkedin.com/in/dev10shah/\linkedin.com/in/dev10shah]8;;\[0m
 
-  [38;5;240myou ran `curl` on a portfolio · the same bytes are a web page.[0m
-  [38;5;240mopen [38;5;75mhttps://shahdev.me[38;5;240m in a browser[0m  [0m-->
+  [38;5;240myou ran `curl` on a portfolio — the same bytes are a web page.[0m
+  [38;5;240mopen [38;5;43mhttps://shahdev.me[38;5;240m in a browser[0m  [0m-->
