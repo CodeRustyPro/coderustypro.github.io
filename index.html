@@ -56,7 +56,7 @@
   .label{color:var(--dim);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.45rem}
   ul{list-style:none}
   .work li{display:grid;grid-template-columns:19ch 1fr;gap:1ch;padding:.52rem 0;border-top:1px solid var(--line)}
-  .work a{font-weight:600;text-decoration-color:var(--accent)}
+  .work strong,.work a{font-weight:600;text-decoration-color:var(--accent)}
   .work span,.more{font-size:.92em;color:color-mix(in srgb,var(--fg) 76%,var(--dim))}
   .more{margin-top:.5rem}
   .posts li{padding:.23rem 0;display:flex;align-items:baseline;gap:1rem}
@@ -111,32 +111,7 @@
   </header>
 
   <section class="reveal" style="animation-delay:.09s">
-    <div class="label">selected work</div>
-    <ul class="work">
-      <li><a href="https://unlimitedsat.com/">Unlimited SAT</a><span>SAT practice with paying users, targeted drills, and AI explanations.</span></li>
-      <li><a href="https://github.com/CodeRustyPro/openfix">OpenFix</a><span>A tool that turns GitHub issues into proposed patches and opens pull requests.</span></li>
-      <li><a href="https://github.com/CodeRustyPro/Maglev-Load-Balancer">XDP load balancer</a><span>My UIUC independent study on how stale data affects TCP load balancing.</span></li>
-      <li><a href="https://github.com/CodeRustyPro/Chess-Puzzle-in-Clojure">Underpromotion</a><span>A chess puzzle in Clojure. Each square is a room in a text adventure.</span></li>
-      <li><a href="https://github.com/CodeRustyPro/http-server">HTTP server</a><span>I wrote a web server from scratch in C to learn how sockets work.</span></li>
-    </ul>
-    <p class="more">I also built <a href="https://github.com/CodeRustyPro/Lofi-study">Lofi-Study</a> for focus sessions and <a href="https://github.com/CodeRustyPro/bhojan">Bhojan</a> for tracking calories.</p>
-  </section>
-
-  <section class="reveal" style="animation-delay:.15s">
-    <div class="label">writing</div>
-    <ul class="posts">
-      <li><time datetime="2026-12-26">2026</time><a href="/load-balancer.html">When Knowing More Makes a Load Balancer Worse</a></li>
-      <li><time datetime="2025-09-14">2025</time><a href="/are-llms-hitting-a-wall.html">Waking Up in 2025: Are Large Language Models Hitting a Scaling Wall?</a></li>
-    </ul>
-  </section>
-
-  <section class="reveal" style="animation-delay:.19s">
-    <div class="label">competitions &amp; chess</div>
-    <p>1st at the AMD AI Design Competition · 2nd at Fall CTF 2026 · ~1800 Elo in chess</p>
-  </section>
-
-  <section class="reveal" style="animation-delay:.27s">
-    <details class="network">
+    <details class="network" open>
     <summary>How this page reached you</summary>
     <pre class="receipt" id="receipt" aria-live="polite">this box fills in with your browser's own timing of this page — needs JavaScript.<span class="cursor" aria-hidden="true"> </span></pre>
     <details class="about">
@@ -155,6 +130,31 @@
       <button id="theme" type="button">toggle theme</button>
     </div>
     </details>
+  </section>
+
+  <section class="reveal" style="animation-delay:.15s">
+    <div class="label">writing</div>
+    <ul class="posts">
+      <li><time datetime="2026-12-26">2026</time><a href="/load-balancer.html">When Knowing More Makes a Load Balancer Worse</a></li>
+      <li><time datetime="2025-09-14">2025</time><a href="/are-llms-hitting-a-wall.html">Waking Up in 2025: Are Large Language Models Hitting a Scaling Wall?</a></li>
+    </ul>
+  </section>
+
+  <section class="reveal" style="animation-delay:.19s">
+    <div class="label">competitions &amp; chess</div>
+    <p>1st at the AMD AI Design Competition · 2nd at Fall CTF 2026 · ~1800 Elo in chess</p>
+  </section>
+
+  <section class="reveal" style="animation-delay:.27s">
+    <div class="label">selected work</div>
+    <ul class="work">
+      <li><strong>Unlimited SAT</strong><span>SAT practice with paying users, targeted drills, and AI explanations.</span></li>
+      <li><strong>OpenFix</strong><span>A tool that turns GitHub issues into proposed patches and opens pull requests.</span></li>
+      <li><a href="https://github.com/CodeRustyPro/Maglev-Load-Balancer">XDP load balancer</a><span>My UIUC independent study on how stale data affects TCP load balancing.</span></li>
+      <li><a href="https://github.com/CodeRustyPro/Chess-Puzzle-in-Clojure">Underpromotion</a><span>A chess puzzle in Clojure. Each square is a room in a text adventure.</span></li>
+      <li><a href="https://github.com/CodeRustyPro/http-server">HTTP server</a><span>I wrote a web server from scratch in C to learn how sockets work.</span></li>
+    </ul>
+    <p class="more">I also built <a href="https://github.com/CodeRustyPro/Lofi-study">Lofi-Study</a> for focus sessions and <a href="https://github.com/CodeRustyPro/bhojan">Bhojan</a> for tracking calories.</p>
   </section>
 
   <nav class="reveal" style="animation-delay:.33s">
