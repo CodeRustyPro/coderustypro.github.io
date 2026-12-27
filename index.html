@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev Shah</title>
-<meta name="description" content="Dev Shah — UIUC. Systems & networking. This page reports how it reached you.">
+<meta name="description" content="Dev Shah, computer engineering at UIUC. Systems, developer tools, and projects for students.">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shahdev.me/">
 <meta property="og:title" content="Dev Shah">
-<meta property="og:description" content="Sophomore at UIUC — systems & networking. This page reports how it reached you.">
+<meta property="og:description" content="Computer engineering at UIUC. Systems, developer tools, and projects for students.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Dev Shah">
-<meta name="twitter:description" content="Sophomore at UIUC — systems & networking. This page reports how it reached you.">
+<meta name="twitter:description" content="Computer engineering at UIUC. Systems, developer tools, and projects for students.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2214%22>↹</text></svg>">
 <style>
   :root{
@@ -55,11 +55,15 @@
   section{margin:1.15rem 0}
   .label{color:var(--dim);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.45rem}
   ul{list-style:none}
-  .wins li{padding:.1rem 0}
-  .wins li::before{content:"— ";color:var(--faint)}
-  .wins b{font-weight:600}
-  .wins .q{color:var(--dim)}
-
+  .work li{display:grid;grid-template-columns:19ch 1fr;gap:1ch;padding:.52rem 0;border-top:1px solid var(--line)}
+  .work a{font-weight:600;text-decoration-color:var(--accent)}
+  .work span,.more{font-size:.92em;color:color-mix(in srgb,var(--fg) 76%,var(--dim))}
+  .more{margin-top:.5rem}
+  .posts li{padding:.23rem 0;display:flex;align-items:baseline;gap:1rem}
+  .posts time{font-size:.82rem;color:var(--dim)}
+  .network>summary{cursor:pointer;color:var(--accent);font-size:.88rem}
+  .network[open]>summary{margin-bottom:.8rem}
+  @media(max-width:540px){.work li{grid-template-columns:1fr;gap:.1rem}.posts li{gap:.65rem}}
   /* the receipt */
   .receipt{
     border:1px solid var(--line); border-radius:7px; padding:.85rem 1rem;
@@ -103,39 +107,41 @@
   <!-- First paint is plain content: works JS-off, reader mode, print, screen readers. -->
   <header class="reveal" style="animation-delay:.02s">
     <h1><span class="caret">&gt;</span> <span class="name-text">dev shah</span></h1>
-    <p class="pitch">sophomore at UIUC · systems &amp; networking.</p>
+    <p class="pitch">computer engineering at UIUC · sophomore</p>
   </header>
 
   <section class="reveal" style="animation-delay:.09s">
-    <div class="label">now — research</div>
-    <ul class="wins">
-      <li><b>eBPF / XDP load balancer</b> — kernel-level packet steering with Maglev consistent hashing <span class="q">(in progress)</span></li>
-      <li><b>from-scratch HTTP server</b> — in C, learning the stack end to end <span class="q">(in progress)</span></li>
+    <div class="label">selected work</div>
+    <ul class="work">
+      <li><a href="https://unlimitedsat.com/">Unlimited SAT</a><span>SAT practice with paying users, targeted drills, and AI explanations.</span></li>
+      <li><a href="https://github.com/CodeRustyPro/openfix">OpenFix</a><span>A tool that turns GitHub issues into proposed patches and opens pull requests.</span></li>
+      <li><a href="https://github.com/CodeRustyPro/Maglev-Load-Balancer">XDP load balancer</a><span>My UIUC independent study on how stale data affects TCP load balancing.</span></li>
+      <li><a href="https://github.com/CodeRustyPro/Chess-Puzzle-in-Clojure">Underpromotion</a><span>A chess puzzle in Clojure. Each square is a room in a text adventure.</span></li>
+      <li><a href="https://github.com/CodeRustyPro/http-server">HTTP server</a><span>I wrote a web server from scratch in C to learn how sockets work.</span></li>
     </ul>
+    <p class="more">I also built <a href="https://github.com/CodeRustyPro/Lofi-study">Lofi-Study</a> for focus sessions and <a href="https://github.com/CodeRustyPro/bhojan">Bhojan</a> for tracking calories.</p>
   </section>
 
   <section class="reveal" style="animation-delay:.15s">
     <div class="label">writing</div>
-    <a href="/load-balancer.html">When Knowing More Makes a Load Balancer Worse</a>
+    <ul class="posts">
+      <li><time datetime="2026-12-26">2026</time><a href="/load-balancer.html">When Knowing More Makes a Load Balancer Worse</a></li>
+      <li><time datetime="2025-09-14">2025</time><a href="/are-llms-hitting-a-wall.html">Waking Up in 2025: Are Large Language Models Hitting a Scaling Wall?</a></li>
+    </ul>
   </section>
 
   <section class="reveal" style="animation-delay:.19s">
-    <div class="label">previously built</div>
-    <ul class="wins">
-      <li><b>Unlimited SAT</b> — an SAT-prep platform with paying users</li>
-      <li><b>OpenFix</b> — agentic GitHub issue resolver</li>
-      <li><b>Lofi-Study</b> — a productivity site built around low-fidelity sound</li>
-      <li><b>Bhojan</b> — an AI calorie tracker</li>
-    </ul>
-    <p class="pitch">1st prize — AMD AI Design Competition · 2nd place — Fall CTF 2026 · chess ~1800 Elo</p>
+    <div class="label">competitions &amp; chess</div>
+    <p>1st at the AMD AI Design Competition · 2nd at Fall CTF 2026 · ~1800 Elo in chess</p>
   </section>
 
   <section class="reveal" style="animation-delay:.27s">
-    <div class="label"><marquee>how this page reached you</marquee></div>
+    <details class="network">
+    <summary>How this page reached you</summary>
     <pre class="receipt" id="receipt" aria-live="polite">this box fills in with your browser's own timing of this page — needs JavaScript.<span class="cursor" aria-hidden="true"> </span></pre>
     <details class="about">
       <summary>what am I looking at?</summary>
-      <p>This page arrives in a single network round trip — about 6&nbsp;KB, no web
+      <p>This page arrives in a single network round trip — about 7&nbsp;KB, no web
       fonts, no frameworks, nothing fetched before it paints — and the box above is
       built from <em>your</em> browser's real timing of that delivery. The
       <code>XDP_PASS → maglev</code> line runs a genuine Maglev consistent-hashing
@@ -148,6 +154,7 @@
       <button id="reroll" type="button">new visitor id</button>
       <button id="theme" type="button">toggle theme</button>
     </div>
+    </details>
   </section>
 
   <nav class="reveal" style="animation-delay:.33s">
