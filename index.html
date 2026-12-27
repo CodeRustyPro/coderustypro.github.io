@@ -99,6 +99,16 @@
     .reveal{animation:none}
     .rline{opacity:1;animation:none}
   }
+  #egg{position:fixed;z-index:10;inset:auto max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;margin:0;width:min(332px,calc(100vw - 24px));padding:16px;background:var(--bg);color:var(--fg);font:14px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--faint);border-radius:10px;box-shadow:0 6px 32px #0002}
+  #egg b{color:var(--accent)}
+  #egg p{margin:6px 0 10px}
+  #egg button{cursor:pointer;background:none;color:inherit;border:0;font:inherit}
+  #egg button:hover{color:var(--accent)}
+  #egg .close{position:absolute;right:3px;top:3px;width:44px;height:44px;font-size:21px}
+  #egg .cmd{display:flex;align-items:center;gap:6px;padding-left:10px;border-radius:5px;background:var(--line);flex-wrap:wrap}
+  #egg code{font:inherit;user-select:all}
+  #egg .copy{margin-left:auto;min-height:44px;padding:0 10px;color:var(--accent);font-size:13px}
+  @media print{#egg{display:none}}
 </style>
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
@@ -116,7 +126,7 @@
     <pre class="receipt" id="receipt" aria-live="polite">this box fills in with your browser's own timing of this page — needs JavaScript.<span class="cursor" aria-hidden="true"> </span></pre>
     <details class="about">
       <summary>what am I looking at?</summary>
-      <p>This page arrives in a single network round trip — about 7&nbsp;KB, no web
+      <p>This page arrives in a single network round trip — about 8&nbsp;KB, no web
       fonts, no frameworks, nothing fetched before it paints — and the box above is
       built from <em>your</em> browser's real timing of that delivery. The
       <code>XDP_PASS → maglev</code> line runs a genuine Maglev consistent-hashing
@@ -172,6 +182,39 @@
     one round trip · <a href="?plain">plain mode</a> · psst — <code>curl -L shahdev.me</code>
   </footer>
 </main>
+<dialog id="egg" aria-labelledby="egg-title" aria-describedby="egg-tip">
+  <b id="egg-title">Easter egg</b>
+  <button class="close" aria-label="Dismiss Easter egg">×</button>
+  <p id="egg-tip">Try this in your terminal</p>
+  <div class="cmd"><b aria-hidden="true">$</b><code>curl -L shahdev.me</code><button class="copy" aria-live="polite">Copy</button></div>
+</dialog>
+<script>
+(function(){
+  var egg=document.getElementById('egg'),copy=egg.querySelector('.copy'),cmd=egg.querySelector('code');
+  function showEgg(){
+    copy.textContent='Copy';
+    egg.setAttribute('open','');
+  }
+  function hideEgg(){egg.removeAttribute('open')}
+  egg.querySelector('.close').onclick=hideEgg;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideEgg()});
+  document.addEventListener('pointerdown',function(e){if(!egg.contains(e.target))hideEgg()});
+  copy.onclick=async function(){
+    try{
+      await navigator.clipboard.writeText(cmd.textContent);
+      copy.textContent='Copied!';
+    }catch(e){
+      var range=document.createRange(),selection=window.getSelection();
+      range.selectNodeContents(cmd);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent='Selected';
+    }
+  };
+  showEgg();
+  window.addEventListener('pageshow',function(e){if(e.persisted)showEgg()});
+})();
+</script>
 
 <script>
 (function(){
